@@ -15,20 +15,20 @@
   </script>
   <style>
     :root {
-      /* 최신 글로벌 국방·안보 싱크탱크 프리미엄 팔레트 */
+      /* 글로벌 국방·안보 싱크탱크 프리미엄 팔레트 */
       --navy-950: #040B16;
-      --navy-900: #0A1D3A;
-      --navy-800: #15315B;
-      --navy-700: #1E4278;
+      --navy-900: #081933;
+      --navy-800: #132C54;
+      --navy-700: #1D3F74;
       --navy-100: #EDF3FA;
-      --gold-600: #8B6A24;
-      --gold-500: #B6903E;
-      --gold-200: #E8D9B8;
+      --gold-600: #876621;
+      --gold-500: #B08B3C;
+      --gold-200: #E7D8B6;
       --gold-50:  #FCF9F2;
 
-      --bg-page:    #F5F7FB;
+      --bg-page:    #F4F7FB;
       --bg-surface: #FFFFFF;
-      --bg-subtle:  #EEF2F7;
+      --bg-subtle:  #EDF1F7;
       --text-main:  #0F172A;
       --text-sub:   #334155;
       --text-muted: #64748B;
@@ -39,11 +39,11 @@
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
-      --shadow-xs: 0 1px 3px rgba(10, 29, 58, 0.04);
-      --shadow-sm: 0 8px 24px rgba(10, 29, 58, 0.06);
-      --shadow-md: 0 16px 36px rgba(10, 29, 58, 0.10);
+      --shadow-xs: 0 1px 3px rgba(8, 25, 51, 0.04);
+      --shadow-sm: 0 8px 24px rgba(8, 25, 51, 0.06);
+      --shadow-md: 0 16px 36px rgba(8, 25, 51, 0.10);
       --shadow-lg: 0 28px 60px rgba(4, 11, 22, 0.24);
-      --ease: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --ease: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -64,6 +64,7 @@
     ul { list-style: none; }
     button, input, select, textarea { font-family: inherit; }
 
+    /* 일반 방문자 모드에서는 관리자 전용 UI 완벽 숨김 */
     body:not(.admin-authenticated) .admin-only { display: none !important; }
     body:not(.admin-authenticated) .president-photo-box { cursor: default; }
 
@@ -92,19 +93,19 @@
       padding: 4px 11px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: var(--ease);
     }
     .btn-top-admin-login { background: rgba(255, 255, 255, 0.08); color: #E2E8F0; border: 1px solid rgba(255, 255, 255, 0.22); }
-    .btn-top-admin-login:hover { background: rgba(182, 144, 62, 0.35); border-color: #F2DFB3; color: #FFFFFF; }
+    .btn-top-admin-login:hover { background: rgba(176, 139, 60, 0.35); border-color: #F2DFB3; color: #FFFFFF; }
     .btn-top-admin-login.active { background: #991B1B; border-color: #FCA5A5; color: #FFFFFF; }
     .btn-top-sync { background: rgba(255, 255, 255, 0.1); color: #F8FAFC; border: 1px solid rgba(255, 255, 255, 0.22); }
-    .btn-top-sync:hover { background: rgba(182, 144, 62, 0.35); border-color: #F2DFB3; color: #FFFFFF; }
+    .btn-top-sync:hover { background: rgba(176, 139, 60, 0.35); border-color: #F2DFB3; color: #FFFFFF; }
     .btn-top-sync.connected { background: rgba(22, 101, 52, 0.78); border-color: #4ADE80; color: #DCFCE7; }
     .btn-top-export { background: var(--gold-600); color: #FFFFFF; border: 1px solid var(--gold-500); font-weight: 700; }
     .btn-top-export:hover { background: var(--gold-500); }
 
     header {
       position: sticky; top: 0; z-index: 1000;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.92); box-shadow: 0 2px 14px rgba(10, 29, 58, 0.04);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.92); box-shadow: 0 2px 14px rgba(8, 25, 51, 0.04);
     }
     .nav-wrapper { display: flex; justify-content: space-between; align-items: center; height: 66px; }
     .logo { display: flex; align-items: center; gap: 12px; }
@@ -136,9 +137,9 @@
     .nav-cta {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
       color: #FFFFFF !important; padding: 8px 18px; border-radius: var(--radius-sm);
-      font-size: 0.84rem; font-weight: 700; transition: var(--ease); box-shadow: 0 3px 10px rgba(10, 29, 58, 0.16);
+      font-size: 0.84rem; font-weight: 700; transition: var(--ease); box-shadow: 0 3px 10px rgba(8, 25, 51, 0.16);
     }
-    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(10, 29, 58, 0.25); }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(8, 25, 51, 0.25); }
 
     .lang-switch-item {
       display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px;
@@ -155,8 +156,8 @@
 
     /* 2. 히어로 섹션 */
     .hero {
-      position: relative; overflow: hidden; min-height: 680px; display: flex;
-      align-items: center; justify-content: center; color: #FFFFFF; padding: 76px 0; background: var(--navy-950);
+      position: relative; overflow: hidden; min-height: 660px; display: flex;
+      align-items: center; justify-content: center; color: #FFFFFF; padding: 72px 0; background: var(--navy-950);
     }
     .hero-slides-wrap { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
     .hero-slide {
@@ -165,9 +166,9 @@
       background-size: cover; background-position: center center; background-repeat: no-repeat;
     }
     .hero-slide.active { opacity: 1; transform: scale(1); }
-    .hero-slide-1 { background-image: url('intro/gdrfhome1.png'), linear-gradient(135deg, #040B16 0%, #0A2040 52%, #153866 100%); }
-    .hero-slide-2 { background-image: url('intro/gdrfhome2.png'), linear-gradient(135deg, #040B16 0%, #0C2344 52%, #173C6E 100%); }
-    .hero-slide-3 { background-image: url('intro/gdrfhome3.png'), linear-gradient(135deg, #040B16 0%, #0E284B 52%, #1A4476 100%); }
+    .hero-slide-1 { background-image: url('intro/gdrfhome1.png'), linear-gradient(135deg, #040B16 0%, #081E3E 52%, #133664 100%); }
+    .hero-slide-2 { background-image: url('intro/gdrfhome2.png'), linear-gradient(135deg, #040B16 0%, #0A2142 52%, #153A6C 100%); }
+    .hero-slide-3 { background-image: url('intro/gdrfhome3.png'), linear-gradient(135deg, #040B16 0%, #0C2649 52%, #184274 100%); }
 
     .hero-scrim {
       position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -191,12 +192,12 @@
       background: transparent; color: #CBD5E1; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: var(--ease);
     }
     .hero-dot-btn:hover { color: #FFFFFF; }
-    .hero-dot-btn.active { background: rgba(182, 144, 62, 0.44); border-color: rgba(242, 223, 179, 0.9); color: #FFFFFF; }
+    .hero-dot-btn.active { background: rgba(176, 139, 60, 0.44); border-color: rgba(242, 223, 179, 0.9); color: #FFFFFF; }
     .hero-progress-track { width: 58px; height: 3px; background: rgba(255, 255, 255, 0.22); border-radius: 2px; overflow: hidden; margin-left: 4px; }
     .hero-progress-bar { height: 100%; width: 0%; background: #F2DFB3; }
 
     /* 3. 섹션 공간비율 균형화 */
-    section { padding: 52px 0; background: var(--bg-surface); }
+    section { padding: 50px 0; background: var(--bg-surface); }
     section.section-alt { background: var(--bg-page); }
 
     .section-header {
@@ -213,16 +214,16 @@
     .sub-block-title::before { content: ''; width: 4px; height: 17px; background: var(--gold-500); border-radius: 2px; }
 
     /* 4. 포럼소개 */
-    .about-top-grid { display: grid; grid-template-columns: 1.38fr 1fr; gap: 20px; align-items: stretch; }
+    .about-top-grid { display: grid; grid-template-columns: 1.42fr 1fr; gap: 20px; align-items: stretch; }
     .greeting-card {
       background: var(--bg-page); border: 1px solid var(--border-light); border-left: 4px solid var(--navy-900);
       border-radius: var(--radius-md); padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; box-shadow: var(--shadow-xs);
     }
-    .greeting-inner-layout { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
+    .greeting-inner-layout { display: grid; grid-template-columns: 164px 1fr; gap: 20px; align-items: center; }
 
     .president-photo-box {
       width: 100%; background: var(--bg-surface); border: 1px solid var(--border-mid); border-radius: var(--radius-sm);
-      padding: 6px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: var(--ease);
+      padding: 7px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: var(--ease);
     }
     body.admin-authenticated .president-photo-box:hover { border-color: var(--gold-500); box-shadow: var(--shadow-sm); }
     .president-photo-frame {
@@ -232,9 +233,13 @@
     }
     .president-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
     .president-photo-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #F2DFB3; text-align: center; padding: 8px; gap: 4px; }
-    .president-photo-caption { margin-top: 7px; text-align: center; line-height: 1.25; }
-    .president-photo-caption span { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
-    .president-photo-caption strong { display: block; font-size: 0.86rem; color: var(--navy-900); font-weight: 800; margin-top: 1px; }
+    .president-photo-caption { margin-top: 8px; text-align: center; line-height: 1.3; width: 100%; }
+    .president-photo-caption .pres-org { display: block; font-size: 0.68rem; color: var(--text-muted); font-weight: 600; }
+    .president-photo-caption .pres-role-name { display: block; font-size: 0.88rem; color: var(--navy-900); font-weight: 800; margin-top: 2px; }
+    .president-photo-caption .pres-career {
+      display: block; font-size: 0.7rem; color: var(--gold-600); font-weight: 600;
+      margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border-light); line-height: 1.32;
+    }
 
     .greeting-text-col h3 { color: var(--navy-900); font-size: 1.12rem; margin-bottom: 8px; font-weight: 800; }
     .greeting-text-col p { color: var(--text-sub); font-size: 0.89rem; margin-bottom: 7px; line-height: 1.62; }
@@ -345,7 +350,7 @@
       border-radius: var(--radius-sm); font-weight: 700; position: relative; z-index: 2; cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease; user-select: none;
     }
-    .gdrf-node:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(10, 29, 58, 0.2); }
+    .gdrf-node:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(8, 25, 51, 0.2); }
     .gdrf-node::after { content: '👤'; position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; opacity: 0.65; }
     .gdrf-node:hover::after { opacity: 1; }
     .node-center::after { top: 4px; right: 5px; transform: none; font-size: 0.64rem; }
@@ -647,7 +652,7 @@
     .disc-row-date { font-size: 0.73rem; color: var(--text-muted); flex-shrink: 0; }
 
     /* 6. 후원·가입 안내 & 문의게시판 */
-    section#support { padding: 52px 0; }
+    section#support { padding: 50px 0; }
     .support-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
     .support-box {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
@@ -815,14 +820,14 @@
       .about-top-grid, .ci-artwork-grid, .focus-grid, .transparency-boards-grid, .support-wrapper, .activities-mid-split-grid, .research-split-grid { grid-template-columns: 1fr; }
       .tv-horizontal-grid { grid-auto-columns: 82%; }
       .greeting-inner-layout { grid-template-columns: 1fr; }
-      .president-photo-box { max-width: 185px; margin: 0 auto; }
+      .president-photo-box { max-width: 195px; margin: 0 auto; }
       .unit-checkbox-grid { grid-template-columns: repeat(2, 1fr); }
       .detail-mag-layout { grid-template-columns: 1fr; }
       .detail-mag-cover-box { max-width: 195px; margin: 0 auto; }
       .history-track { grid-auto-columns: 84%; }
       .photo-track { grid-auto-columns: 76%; }
       .partner-card { flex: 0 0 calc((100% - 12px) / 2); min-width: 180px; }
-      .hero { min-height: 620px; padding: 56px 0; }
+      .hero { min-height: 600px; padding: 54px 0; }
       .hero h1 { font-size: 2.25rem; }
       .hero-switcher { border-radius: 12px; flex-wrap: wrap; }
       .mobile-toggle { display: block; }
@@ -847,6 +852,7 @@
         <button type="button" id="btnAdminAuthToggle" class="btn-top-admin-login" onclick="handleAdminAuthClick()" title="관리자 인증 후 신규 사진·문서·임원·연혁 등록 및 수정 메뉴가 활성화됩니다">🔒 관리자 로그인</button>
         <button type="button" id="btnConnectOriginalHtml" class="btn-top-sync admin-only" onclick="connectOriginalHtmlFile()" title="PC의 원본 index.html 파일을 1회 연결하면 이후 수정 시 자동 덮어쓰기 저장됩니다">📂 원본 index.html 연결</button>
         <button type="button" id="btnConnectFilesDir" class="btn-top-sync admin-only" onclick="connectFilesFolder()" title="PC의 files 폴더를 1회 연결하면 사진 업로드 시 files 폴더로 자동 복사 저장됩니다">📁 files 폴더 연결</button>
+        <button type="button" id="btnConnectIntroDir" class="btn-top-sync admin-only" onclick="connectIntroFolder()" title="PC의 intro 폴더를 1회 연결하면 임원·회장 사진 업로드 시 intro 폴더로 자동 복사 저장됩니다">👤 intro 폴더 연결</button>
         <button type="button" class="btn-top-export admin-only" onclick="exportUpdatedIndexHtml()" title="현재까지 등록·수정된 모든 내용이 반영된 최신 index.html 파일을 다운로드합니다">💾 최신 index.html 저장</button>
       </div>
     </div>
@@ -979,11 +985,12 @@
       <div id="greeting" class="about-top-grid">
         <div class="greeting-card">
           <div class="greeting-inner-layout">
-            <div class="president-photo-box" id="greetingPresidentBox" onclick="if(isAdminAuthenticated()) openOrgEditPerson('p-anbs')">
+            <div class="president-photo-box" id="greetingPresidentBox" onclick="handlePresidentCardClick()">
               <div class="president-photo-frame" id="greetingPresidentFrame"></div>
               <div class="president-photo-caption">
-                <span data-i18n="pres_org_label">사단법인 글로벌국방연구포럼</span>
-                <strong id="greetingPresidentName">회장 안병석</strong>
+                <span class="pres-org" data-i18n="pres_org_label">사단법인 글로벌국방연구포럼</span>
+                <strong class="pres-role-name" id="greetingPresidentName">회장 안병석</strong>
+                <span class="pres-career" id="greetingPresidentCareer">(예)육군대장, 연합사 부사령관</span>
               </div>
             </div>
 
@@ -1036,7 +1043,7 @@
           <div>
             <h3 data-i18n="history_title">포럼연혁 (2027 ~ 2020)</h3>
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1px;" data-i18n="history_sub_desc">
-              좌측 최신 추진현황(2027년)부터 우측으로 이동하며 연도별 주요 발자취(2026~2020년)를 위→아래 일자 순으로 확인하실 수 있습니다.
+              창립 준비기부터 현재까지 이어온 사단법인 글로벌국방연구포럼의 주요 발자취입니다.
             </p>
           </div>
           <div class="history-controls">
@@ -1076,7 +1083,7 @@
         <div class="org-header-bar">
           <h3 class="sub-block-title" data-i18n="org_sec_title">조직도 및 임원 구성</h3>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="org-guide-badge" data-i18n="org_guide_badge">🔗 각 조직 직책을 클릭하시면 구성원 프로필을 열람하실 수 있습니다</span>
+            <span class="org-guide-badge" data-i18n="org_guide_badge">각 조직 직책을 클릭하시면 구성원 프로필을 열람하실 수 있습니다</span>
             <button type="button" class="btn-mini gold admin-only" onclick="openOrgManageModal('이사회')" data-i18n="btn_org_manage">⚙ 조직·임원 통합 관리</button>
           </div>
         </div>
@@ -1131,7 +1138,7 @@
         </div>
 
         <div class="exec-toolbar">
-          <div class="exec-count-info" id="execCountInfo">임원 현황 (기본 10명 노출 · 상하 스크롤 및 검색 가능)</div>
+          <div class="exec-count-info" id="execCountInfo">임원 현황</div>
           <div class="exec-search-box">
             <span>🔍</span>
             <input type="text" id="execSearchInput" placeholder="성명, 직책, 주요경력 검색..." oninput="filterExecutiveTable(this.value)">
@@ -1144,9 +1151,9 @@
               <tr>
                 <th style="width: 24%;" data-i18n="th_role">직책</th>
                 <th style="width: 15%;" data-i18n="th_name">성명</th>
-                <th style="width: 43%;" data-i18n="th_career">주요경력</th>
-                <th style="width: 10%;" data-i18n="th_term">임기</th>
-                <th class="admin-only" style="width: 8%; text-align:center;" data-i18n="th_manage">관리</th>
+                <th style="width: 41%;" data-i18n="th_career">주요경력</th>
+                <th style="width: 9%;" data-i18n="th_term">임기</th>
+                <th class="admin-only" style="width: 11%; text-align:center;" data-i18n="th_manage">관리</th>
               </tr>
             </thead>
             <tbody id="executiveTableBody"></tbody>
@@ -1171,14 +1178,14 @@
           <div>
             <h3 data-i18n="gallery_title">주요 활동 갤러리</h3>
             <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 1px;" data-i18n="gallery_sub_desc">
-              행사일자 기준 연도별 최신순으로 정렬되며 사진을 클릭하면 크게 열람하실 수 있습니다.
+              포럼의 주요 세미나, 워크숍, 후원행사 및 부대위문 활동 현장입니다.
             </p>
           </div>
           <div class="gallery-controls">
             <select id="photoYearFilter" class="year-filter-select" onchange="filterPhotosByYear(this.value)" aria-label="연도 선택"></select>
             <button type="button" class="icon-btn" onclick="scrollPhotoTrack(-1)" aria-label="이전 사진">◀</button>
             <button type="button" class="icon-btn" onclick="scrollPhotoTrack(1)" aria-label="다음 사진">▶</button>
-            <button type="button" class="outline-gold-btn" onclick="openPhotoGalleryModal()" data-i18n="btn_all_photos">전체 활동사진 팝업</button>
+            <button type="button" class="outline-gold-btn" onclick="openPhotoGalleryModal()" data-i18n="btn_all_photos">전체 활동사진 보기</button>
             <button type="button" class="btn-mini gold admin-only" onclick="openPhotoWriteModal()" data-i18n="btn_add_photo">+ 신규사진 등록</button>
           </div>
         </div>
@@ -1230,7 +1237,7 @@
           <div>
             <h3>GDRF TV</h3>
             <p class="sector-sub-desc" style="margin-bottom: 0;" data-i18n="tv_sub_desc">
-              글로벌국방연구포럼 공식 유튜브 채널의 정책 대담, 이슈 브리핑, 세미나 생중계 아카이브입니다. (최신 3편 우선 노출 · 좌·우 스크롤 열람)
+              글로벌국방연구포럼 공식 유튜브 채널의 정책 대담, 이슈 브리핑, 세미나 영상 아카이브입니다.
             </p>
           </div>
           <div class="tv-controls">
@@ -1273,8 +1280,7 @@
           </div>
 
           <div class="magazine-scroll-hint">
-            <span data-i18n="mag_hint_left">* 표지 클릭 시 목차 열람 및 PDF 다운로드 가능</span>
-            <span style="font-weight: 700; color: var(--navy-900);" data-i18n="mag_hint_right">◀ 좌·우 스크롤 ▶</span>
+            <span data-i18n="mag_hint_left">표지 클릭 시 목차 열람 및 PDF 원문 다운로드</span>
           </div>
         </div>
 
@@ -1387,7 +1393,7 @@
               </div>
             </div>
             <p class="sector-sub-desc" style="margin-bottom: 6px;" data-i18n="inq_sub_desc">
-              회원가입 신청, 후원·기부금 영수증, 학술연구·논문투고 및 일반 문의를 접수·열람하실 수 있습니다. (최신글 상단 노출)
+              회원가입 신청, 후원·기부금 영수증, 학술연구·논문투고 및 일반 문의를 접수·열람하실 수 있습니다.
             </p>
 
             <div class="part-tabs" id="inquiryTabs">
@@ -1402,8 +1408,7 @@
           </div>
 
           <div class="magazine-scroll-hint" style="margin-top: 5px;">
-            <span data-i18n="inq_hint_left">* 게시글 클릭 시 상세열람 및 답변 확인 가능</span>
-            <span style="font-weight: 700; color: var(--navy-900);" data-i18n="inq_hint_right">최신 문의글 최상단 정렬</span>
+            <span data-i18n="inq_hint_left">게시글 클릭 시 상세열람 및 사무처 답변 확인</span>
           </div>
         </div>
       </div>
@@ -1416,7 +1421,7 @@
       <div class="partners-header">
         <div class="partners-title-wrap">
           <h3 class="partners-title" data-i18n="partners_title">관련기관 · 유관 연구단체</h3>
-          <span class="partners-sub" data-i18n="partners_sub">클릭 시 각 기관 공식 홈페이지로 이동합니다 (우→좌 4.5초 간격 자동 순환)</span>
+          <span class="partners-sub" data-i18n="partners_sub">클릭 시 각 기관 공식 홈페이지로 이동합니다</span>
         </div>
         <div class="partners-controls">
           <button type="button" class="icon-btn" onclick="stepPartnerCarousel(-1)" aria-label="이전 관련기관">◀</button>
@@ -1446,7 +1451,7 @@
           <a href="#support" data-i18n="nav_support">후원·가입 안내</a>
         </div>
       </div>
-      <p data-i18n="footer_address">오시는 길 / 주소: (06693) 서울특별시 서초구 방배천로2길5 성지빌딩 403호 | 전화: 010-5000-0290 | 이메일: gdrf00290@naver.com | 고유번호: 013153</p>
+      <p data-i18n="footer_address">주소: (06693) 서울특별시 서초구 방배천로2길 5 성지빌딩 403호 | 전화: 010-5000-0290 | 이메일: gdrf00290@naver.com | 고유번호: 013153</p>
       <p style="margin-top: 3px; color: #64748B;">Copyright © 2021 | Global Defense Research Forum (GDRF). All Rights Reserved.</p>
     </div>
   </footer>
@@ -1531,7 +1536,7 @@
         <input type="hidden" id="orgMemberEditMode" value="create">
         <input type="hidden" id="orgMemberEditId" value="">
         <input type="hidden" id="orgMemberEditLang" value="ko">
-        <div class="form-group"><label id="lblOrgUnits">소속 조직 선택 (다중 체크 시 모든 조직 창에 동시 연동 노출)</label><div class="unit-checkbox-grid" id="orgMemberUnitsCheckboxes"></div></div>
+        <div class="form-group"><label id="lblOrgUnits">소속 조직 선택 (다중 체크 시 모든 조직 창·인사말에 동시 연동)</label><div class="unit-checkbox-grid" id="orgMemberUnitsCheckboxes"></div></div>
         <div class="form-group"><label id="lblOrgName" for="orgMemberNameInput">성명</label><input type="text" id="orgMemberNameInput" placeholder="예: 안병석" required></div>
         <div class="form-group"><label id="lblOrgRole" for="orgMemberRoleInput">대표 직책 표기</label><input type="text" id="orgMemberRoleInput" placeholder="예: 회장 / 이사·사무총장" required></div>
         <div class="form-group"><label id="lblOrgCareer" for="orgMemberCareerInput">주요 경력</label><input type="text" id="orgMemberCareerInput" placeholder="예: (예)육군대장, 연합사 부사령관"></div>
@@ -1541,10 +1546,13 @@
           <div class="upload-dropzone">
             <input type="file" id="orgMemberPhotoInput" accept="image/*" onchange="handleOrgPhotoChange(event)">
             <div class="upload-file-list" id="orgMemberPhotoPill"></div>
-            <div class="path-hint-note">* 실제 사진 파일은 <strong>intro/</strong> 폴더에 넣어두시면 영구 연동됩니다.</div>
+            <div class="path-hint-note">
+              * 선택한 이미지는 <strong>intro/파일명</strong> 경로로 자동 연결됩니다.<br>
+              * 상단 <strong>[👤 intro 폴더 연결]</strong>을 1회 지정해 두시면 PC의 <code>intro</code> 폴더에도 원본 사진이 자동 복사됩니다.
+            </div>
           </div>
         </div>
-        <button type="submit" id="orgMemberSubmitBtn" class="btn-submit">저장 (전체 창·원본파일 동시 반영)</button>
+        <button type="submit" id="orgMemberSubmitBtn" class="btn-submit">저장 (전체 창·인사말·원본파일 동시 반영)</button>
       </form>
     </div>
   </div>
@@ -1741,7 +1749,7 @@
         sessionStorage.setItem('gdrf_admin_auth', 'granted');
         applyAdminAuthUIState();
         closeModal('adminLoginModal');
-        alert('관리자 인증이 완료되었습니다. 모든 등록·수정·연혁 추가/수정/삭제 및 원본 index.html 저장 기능이 활성화되었습니다.');
+        alert('관리자 인증이 완료되었습니다. 모든 등록·수정·삭제 및 원본 index.html 저장 기능이 활성화되었습니다.');
       } else {
         alert('관리자 ID 또는 비밀번호가 일치하지 않습니다.');
         document.getElementById('adminPwInput').value = '';
@@ -1771,14 +1779,15 @@
       if (guideBadge) {
         if (currentSiteLang === 'en') {
           guideBadge.textContent = authed
-            ? '🔗 Editing in EN mode updates English text directly without overwriting Korean'
-            : '🔗 Click any position in the chart to view member profiles';
+            ? 'Editing in EN mode updates English text directly without overwriting Korean'
+            : 'Click any position in the chart to view member profiles';
         } else {
           guideBadge.textContent = authed
-            ? '🔗 한 곳만 수정하면 총회·이사회·회장·연구센터 및 임원표·영문판이 동시 자동 갱신됩니다'
-            : '🔗 각 조직 직책을 클릭하시면 구성원 프로필을 열람하실 수 있습니다';
+            ? '인사말 회장·조직도·임원표·영문판이 실시간으로 상호 연동됩니다'
+            : '각 조직 직책을 클릭하시면 구성원 프로필을 열람하실 수 있습니다';
         }
       }
+      syncAllPeopleViews();
       if (document.getElementById('orgUnitModal').classList.contains('open')) openOrgUnitModal(currentOrgUnitName);
     }
 
@@ -1829,7 +1838,7 @@
         ci_desc: '안보는 국가 생존과 번영의 문제로 인식, 백가쟁명식 소통과 검증을 통해 효율성, 합리성, 실현가능성에 기반한 전략적 대안을 모색',
         ci_legend: '<strong>CI 의미:</strong> 지구본(Global 국방가치 구현), 색상(국방전문인력의 총체), ®(창조적 발상)',
         history_title: '포럼연혁 (2027 ~ 2020)',
-        history_sub_desc: '좌측 최신 추진현황(2027년)부터 우측으로 이동하며 연도별 주요 발자취(2026~2020년)를 위→아래 일자 순으로 확인하실 수 있습니다.',
+        history_sub_desc: '창립 준비기부터 현재까지 이어온 사단법인 글로벌국방연구포럼의 주요 발자취입니다.',
         btn_all_history: '전체 연혁 보기',
         vision_sec_title: '미래비전 및 중점 추진방향',
         vision_box_title: '미래비전',
@@ -1840,7 +1849,7 @@
         focus_3: '글로벌 경쟁우위의 역량과 열정을 갖춘 인재 발굴 및 지원',
         focus_4: '안보역량 네트워크 확장을 통한 글로벌 연구플랫폼 구축',
         org_sec_title: '조직도 및 임원 구성',
-        org_guide_badge: '🔗 각 조직 직책을 클릭하시면 구성원 프로필을 열람하실 수 있습니다',
+        org_guide_badge: '각 조직 직책을 클릭하시면 구성원 프로필을 열람하실 수 있습니다',
         btn_org_manage: '⚙ 조직·임원 통합 관리',
         org_ga: '총회',
         org_board: '이사회',
@@ -1865,8 +1874,8 @@
         th_manage: '관리',
         sec_activities: '포럼활동',
         gallery_title: '주요 활동 갤러리',
-        gallery_sub_desc: '행사일자 기준 연도별 최신순으로 정렬되며 사진을 클릭하면 크게 열람하실 수 있습니다.',
-        btn_all_photos: '전체 활동사진 팝업',
+        gallery_sub_desc: '포럼의 주요 세미나, 워크숍, 후원행사 및 부대위문 활동 현장입니다.',
+        btn_all_photos: '전체 활동사진 보기',
         btn_add_photo: '+ 신규사진 등록',
         news_title: '공지·일정 · 언론보도 · 회원동정',
         btn_add_news: '+ 소식 등록',
@@ -1881,15 +1890,14 @@
         tab_seminar: '세미나',
         tab_symposium: '학술토의',
         tab_roundtable: '간담회',
-        tv_sub_desc: '글로벌국방연구포럼 공식 유튜브 채널의 정책 대담, 이슈 브리핑, 세미나 생중계 아카이브입니다. (최신 3편 우선 노출 · 좌·우 스크롤 열람)',
+        tv_sub_desc: '글로벌국방연구포럼 공식 유튜브 채널의 정책 대담, 이슈 브리핑, 세미나 영상 아카이브입니다.',
         btn_tv_channel: '▶ 유튜브 채널',
         btn_tv_live: '<span class="live-dot-pulse"></span>LIVE 생중계 TV',
         btn_add_tv: '+ 영상 등록',
         sec_research: '학술·정책연구',
         mag_title: '월간 『글로벌 국방』',
         btn_add_mag: '+ 월간지 등록',
-        mag_hint_left: '* 표지 클릭 시 목차 열람 및 PDF 다운로드 가능',
-        mag_hint_right: '◀ 좌·우 스크롤 ▶',
+        mag_hint_left: '표지 클릭 시 목차 열람 및 PDF 원문 다운로드',
         brief_title: '이슈브리프 · 정책 및 전략연구',
         btn_add_brief: '+ 연구자료 작성',
         brief_sub_desc: '현안 이슈브리프, 정책 및 전략연구 보고서(PDF)와 관련 도표·현장 사진을 열람하실 수 있습니다.',
@@ -1912,17 +1920,16 @@
         support_tax_note: '• 기재부 고시(제2121-34호)에 따라 공익법인으로 지정(2021.12.31)되어 기부금 영수증 발급 및 관련 세법상 세제혜택을 받으실 수 있습니다.',
         inq_board_title: '회원가입 / 문의 게시판',
         btn_inq_write: '✎ 글쓰기 (가입·문의)',
-        inq_sub_desc: '회원가입 신청, 후원·기부금 영수증, 학술연구·논문투고 및 일반 문의를 접수·열람하실 수 있습니다. (최신글 상단 노출)',
+        inq_sub_desc: '회원가입 신청, 후원·기부금 영수증, 학술연구·논문투고 및 일반 문의를 접수·열람하실 수 있습니다.',
         tab_inq_join: '회원가입 신청',
         tab_inq_support: '후원·영수증',
         tab_inq_paper: '논문투고',
         tab_inq_etc: '기타 문의',
-        inq_hint_left: '* 게시글 클릭 시 상세열람 및 답변 확인 가능',
-        inq_hint_right: '최신 문의글 최상단 정렬',
+        inq_hint_left: '게시글 클릭 시 상세열람 및 사무처 답변 확인',
         partners_title: '관련기관 · 유관 연구단체',
-        partners_sub: '클릭 시 각 기관 공식 홈페이지로 이동합니다 (우→좌 4.5초 간격 자동 순환)',
+        partners_sub: '클릭 시 각 기관 공식 홈페이지로 이동합니다',
         footer_org_name: '사단법인 글로벌국방연구포럼 (GDRF)',
-        footer_address: '오시는 길 / 주소: (06693) 서울특별시 서초구 방배천로2길5 성지빌딩 403호 | 전화: 010-5000-0290 | 이메일: gdrf00290@naver.com | 고유번호: 013153',
+        footer_address: '주소: (06693) 서울특별시 서초구 방배천로2길 5 성지빌딩 403호 | 전화: 010-5000-0290 | 이메일: gdrf00290@naver.com | 고유번호: 013153',
         btn_more: '+ 더보기'
       },
       en: {
@@ -1970,7 +1977,7 @@
         ci_desc: 'Recognizing security as a matter of national survival and prosperity, seeking strategic alternatives based on efficiency, rationality, and feasibility through open debate.',
         ci_legend: '<strong>CI Meaning:</strong> Globe (Global Defense Value), Colors (Defense Experts), ® (Creative Vision)',
         history_title: 'History (2027 ~ 2020)',
-        history_sub_desc: 'Explore our milestones chronologically from the latest initiatives (2027) on the left to past years (2026–2020) on the right.',
+        history_sub_desc: 'Explore key milestones of Global Defense Research Forum from its inception to the present.',
         btn_all_history: 'View Full History',
         vision_sec_title: 'Future Vision & Core Directions',
         vision_box_title: 'Future Vision',
@@ -1981,7 +1988,7 @@
         focus_3: 'Discovering and supporting globally competitive talent',
         focus_4: 'Building a global research platform via expanded security networks',
         org_sec_title: 'Organization & Leadership',
-        org_guide_badge: '🔗 Click any position in the chart to view member profiles',
+        org_guide_badge: 'Click any position in the chart to view member profiles',
         btn_org_manage: '⚙ Manage Org & Members',
         org_ga: 'General Assembly',
         org_board: 'Board of Directors',
@@ -2006,8 +2013,8 @@
         th_manage: 'Manage',
         sec_activities: 'Forum Activities',
         gallery_title: 'Activity Photo Gallery',
-        gallery_sub_desc: 'Sorted chronologically by event date. Click any photo to enlarge and view details.',
-        btn_all_photos: 'All Photos Popup',
+        gallery_sub_desc: 'Highlights from GDRF seminars, workshops, patron events, and military unit visits.',
+        btn_all_photos: 'View All Photos',
         btn_add_photo: '+ Add Photo',
         news_title: 'Notices · Press · Members',
         btn_add_news: '+ Add News',
@@ -2022,15 +2029,14 @@
         tab_seminar: 'Seminars',
         tab_symposium: 'Forums',
         tab_roundtable: 'Roundtables',
-        tv_sub_desc: 'Official GDRF YouTube archive featuring policy talks, issue briefings, and seminar livestreams.',
+        tv_sub_desc: 'Official GDRF YouTube archive featuring policy talks, issue briefings, and seminar videos.',
         btn_tv_channel: '▶ YouTube Channel',
         btn_tv_live: '<span class="live-dot-pulse"></span>LIVE Broadcast TV',
         btn_add_tv: '+ Add Video',
         sec_research: 'Research & Publications',
         mag_title: 'Monthly 『Global Defense』',
         btn_add_mag: '+ Add Issue',
-        mag_hint_left: '* Click any cover to view TOC and download PDF',
-        mag_hint_right: '◀ Scroll Left / Right ▶',
+        mag_hint_left: 'Click any cover to view TOC and download PDF',
         brief_title: 'Issue Briefs · Policy & Strategy',
         btn_add_brief: '+ Add Report',
         brief_sub_desc: 'Read current issue briefs, policy and strategy research reports (PDF), and related graphics.',
@@ -2058,13 +2064,12 @@
         tab_inq_support: 'Donation/Receipt',
         tab_inq_paper: 'Submission',
         tab_inq_etc: 'General',
-        inq_hint_left: '* Click any post to view details and replies',
-        inq_hint_right: 'Latest posts shown first',
+        inq_hint_left: 'Click any post to view details and Secretariat replies',
         partners_title: 'Partner Agencies & Institutes',
-        partners_sub: 'Click to visit official websites (auto-rotates every 4.5s)',
+        partners_sub: 'Click to visit official websites',
         footer_org_name: 'Global Defense Research Forum (GDRF)',
         footer_address: 'Address: #403 Seongji Bldg, 5 Bangbaecheon-ro 2-gil, Seocho-gu, Seoul (06693) | Tel: 010-5000-0290 | Email: gdrf00290@naver.com | Reg. No: 013153',
-        btn_more: '+ More'
+        btn_more: '+ 더보기'
       }
     };
 
@@ -2235,9 +2240,9 @@
     "events": [
       {
         "date": "26.01~4월",
-        "date_en": "26.01–04",
-        "text": "포럼-(주)승진텍라인, 부대위문(육군2/5군단, 해군1/2/3함대사)",
-        "text_en": "GDRF–Seungjin Techline Joint Military Unit Visits (ROKA 2nd/5th Corps, ROKN 1st/2nd/3rd Fleets)"
+        "date_en": "26.01~4월",
+        "text": "[부대위문]포럼-(주)승진텍라인(육군2/5군단사령부, 해군1/2함대사령부)",
+        "text_en": "[Unit Consultation] Forum - Seungjin Tech Line Co., Ltd. (Army 2/5 Corps Command, Navy 1/2 Fleet Command)"
       },
       {
         "date": "26.04.30",
@@ -2254,14 +2259,14 @@
       {
         "date": "26.06.23",
         "date_en": "26.06.23",
-        "text": "포럼-(주)범한산업, 부대위문(해군잠수함사령부)",
-        "text_en": "GDRF–Bumhan Industry Joint Visit (ROKN Submarine Force Command)"
+        "text": "[부대위문]포럼-(주)범한산업(해군잠수함사령부)",
+        "text_en": "[Consolation] Forum - Beomhan Industrial Co., Ltd. (Naval Submarine Command)"
       },
       {
         "date": "26.08월",
-        "date_en": "26.08",
-        "text": "포럼-(주)엔이알, 부대위문(육군종합군수학교/육군훈련소)",
-        "text_en": "GDRF–NER Joint Military Unit Visits"
+        "date_en": "26.08월",
+        "text": "[부대위문]포럼-(주)엔이알/승진텍라인(육군종합군수학교/육군훈련소,해군3함대사령부)",
+        "text_en": "[Unit Consultation] Forum - NR Co., Ltd./Promotion Tech Line (Army General Logistics School/Army Training Center, Navy 3rd Fleet Command)"
       },
       {
         "date": "26.09.10-11",
@@ -2272,14 +2277,8 @@
       {
         "date": "26.12.02",
         "date_en": "26.12.02",
-        "text": "후반기 국방정책 세미나(북한군의 변화와 위협)",
-        "text_en": "2nd-Half Defense Policy Seminar"
-      },
-      {
-        "date": "26.12.02",
-        "date_en": "26.12.02",
-        "text": "2026년 정기총회(제3대 안병석회장 선임)",
-        "text_en": "2026 Regular General Assembly (Election of 3rd President Byung-Seok Ahn)"
+        "text": "후반기 국방정책 세미나/포럼 정기총회(제3대 안병석회장 선임)",
+        "text_en": "Second half defense policy seminar/forum regular general meeting (3rd Byung-Seok AhnPresident elected)"
       },
       {
         "date": "26.12.10",
@@ -2328,14 +2327,14 @@
       {
         "date": "25.11.21",
         "date_en": "25.11.21",
-        "text": "후반기 국방정책 세미나, 워랩/포스텍 공동주최(AI/무인체계 기반 방산 생태계 혁신방안)",
-        "text_en": "2nd-Half Defense Policy Seminar Co-hosted with Warlab/POSTECH"
+        "text": "후반기 국방정책 세미나/포럼 정기총회, 워랩/포스텍 공동주최",
+        "text_en": "Second half defense policy seminar/forum regular general meeting, co-hosted by Warlab/Postech"
       },
       {
         "date": "25.12.29",
         "date_en": "25.12.29",
-        "text": "포럼-(주)승진텍라인, 부대위문(해병2사단)",
-        "text_en": "GDRF–Seungjin Techline Joint Military Unit Visit (2nd Marine Division)"
+        "text": "[부대위문]포럼-(주)승진텍라인(해병2사단)",
+        "text_en": "[Unit Consultation] Forum - Seungjin Tech Line Co., Ltd. (2nd Marine Division)"
       }
     ]
   },
@@ -2378,8 +2377,8 @@
       {
         "date": "24.12.16",
         "date_en": "24.12.16",
-        "text": "2024년 정기총회 (제2대 안영호회장 선임)",
-        "text_en": "2024 Regular General Assembly"
+        "text": "포럼 정기총회 (제2대 안영호회장 선임)",
+        "text_en": "Forum regular general meeting (2nd Young-Ho AhnPresident elected)"
       }
     ]
   },
@@ -2398,8 +2397,8 @@
       {
         "date": "23.04.07",
         "date_en": "23.04.07",
-        "text": "포럼-지성회 합동 부대위문(육군8군단)",
-        "text_en": "Joint Military Unit Visit (ROKA 8th Corps)"
+        "text": "[부대위문]포럼-지성회(육군8군단)",
+        "text_en": "[Unit Consultation] Forum-Jiseonghoe (Army 8th Corps)"
       },
       {
         "date": "23.04.26",
@@ -2422,8 +2421,8 @@
       {
         "date": "23.09.08",
         "date_en": "23.09.08",
-        "text": "후반기 국방정책 세미나 개최, 경제사회연구원 공동 주최(강군 육성을 위한 교육훈련 혁신)",
-        "text_en": "2nd-Half Defense Policy Seminar Co-hosted with KERI"
+        "text": "후반기 국방정책 세미나, 경제사회연구원 공동 주최",
+        "text_en": "Second half defense policy seminar, co-hosted by the Economic and Social Research Institute"
       },
       {
         "date": "23.10.23",
@@ -2434,8 +2433,8 @@
       {
         "date": "23.12.07",
         "date_en": "23.12.07",
-        "text": "2023년 정기총회 (회장 연임, 부회장 및 이사진 일부 개편)",
-        "text_en": "2023 Regular General Assembly"
+        "text": "포럼 정기총회 (회장 연임, 부회장 및 이사진 일부 개편)",
+        "text_en": "Forum regular general meeting (reappointment of President, reorganization of Vice President and Board Directors)"
       }
     ]
   },
@@ -2460,8 +2459,8 @@
       {
         "date": "22.12.07",
         "date_en": "22.12.07",
-        "text": "2022년 후반기 국방정책 세미나, 현대건설 공동주최(북한 핵미사일위협 방호정책)",
-        "text_en": "2022 2nd-Half Defense Policy Seminar"
+        "text": "후반기 국방정책 세미나/포럼 정기총회, 현대건설 공동주최",
+        "text_en": "Second half defense policy seminar/forum regular general meeting, co-hosted by Hyundai Engineering & Construction"
       },
       {
         "date": "22.12.27",
@@ -2504,8 +2503,8 @@
       {
         "date": "21.05.06",
         "date_en": "21.05.06",
-        "text": "창립 기념 학술 세미나 개최",
-        "text_en": "Inaugural Academic Seminar"
+        "text": "창립 기념 국방정책 세미나 개최",
+        "text_en": "Defense policy seminar held in commemoration of founding"
       },
       {
         "date": "21.07.01",
@@ -2522,8 +2521,8 @@
       {
         "date": "21.12.09",
         "date_en": "21.12.09",
-        "text": "2021년 정기총회/국방정책 세미나",
-        "text_en": "2021 Regular General Assembly"
+        "text": "후반기 국방정책 세미나/포럼 정기총회",
+        "text_en": "Second half defense policy seminar/forum regular general meeting"
       }
     ]
   },
@@ -3173,7 +3172,7 @@
       "감사": "감사"
     },
     "inExecutiveTable": true,
-    "name_en": "Lee Byung-doo",
+    "name_en": "Byung-doo Lee",
     "role_en": "Auditor",
     "career_en": "Col. (Ret.), ROKA",
     "term_en": "2 Years"
@@ -3289,7 +3288,7 @@
       "후원회": "후원회 부회장"
     },
     "inExecutiveTable": true,
-    "name_en": "Moon Seung",
+    "name_en": "Seung Moon",
     "role_en": "Sponsorship Vice President",
     "career_en": "CEO of Dasung Co., Ltd.",
     "term_en": "2 Years"
@@ -3308,7 +3307,7 @@
       "후원회": "후원회원"
     },
     "inExecutiveTable": true,
-    "name_en": "Yoo In-sik",
+    "name_en": "In-sik Yoo",
     "role_en": "Supporting Member",
     "career_en": "CEO of C&Food Co., Ltd.",
     "term_en": "2 Years"
@@ -3327,7 +3326,7 @@
       "자문위원": "자문위원"
     },
     "inExecutiveTable": true,
-    "name_en": "Jaehwan Jang",
+    "name_en": "Jae-hwan Jang",
     "role_en": "Advisory Committee Member",
     "career_en": "Army Lieutenant General (Ret.)",
     "term_en": "2 Years"
@@ -3346,7 +3345,7 @@
       "자문위원": "자문위원"
     },
     "inExecutiveTable": true,
-    "name_en": "Lee Geonwan",
+    "name_en": "Geon-wan Lee",
     "role_en": "Advisory Committee Member",
     "career_en": "Lieutenant General (Ret.), ROKAF",
     "term_en": "2 Years"
@@ -3365,7 +3364,7 @@
       "자문위원": "자문위원"
     },
     "inExecutiveTable": true,
-    "name_en": "Jeongsang Yoon",
+    "name_en": "Jeong-sang Yoon",
     "role_en": "Advisory Committee Member",
     "career_en": "Navy Rear Admiral (Ret.)",
     "term_en": "2 Years"
@@ -3394,6 +3393,16 @@
 
     let currentOrgUnitName = '이사회', draftOrgPhotoUrl = '', draftOrgPhotoName = '', currentExecSearchKeyword = '';
 
+    function getCurrentPresidentPerson() {
+      return masterPeopleRegistry.find(p => Array.isArray(p.units) && p.units.includes('회장')) || masterPeopleRegistry[0];
+    }
+
+    function handlePresidentCardClick() {
+      if (!isAdminAuthenticated()) return;
+      const president = getCurrentPresidentPerson();
+      if (president) openOrgEditPerson(president.id);
+    }
+
     function filterExecutiveTable(kw) {
       currentExecSearchKeyword = String(kw || '').trim().toLowerCase();
       syncAllPeopleViews();
@@ -3401,22 +3410,34 @@
 
     function syncAllPeopleViews() {
       const isEn = currentSiteLang === 'en', authed = isAdminAuthenticated();
-      const president = masterPeopleRegistry.find(p => p.units.includes('회장')) || masterPeopleRegistry[0];
+      const president = getCurrentPresidentPerson();
       if (president) {
         const presName = getLocalizedField(president, 'name');
+        const presRole = getLocalizedField(president, 'role') || (isEn ? 'President' : '회장');
+        const presCareer = getLocalizedField(president, 'career');
+        const presPhotoUrl = resolveMediaUrl(president.photo, 'person:' + president.id);
         const frameEl = document.getElementById('greetingPresidentFrame');
         const nameEl = document.getElementById('greetingPresidentName');
+        const careerEl = document.getElementById('greetingPresidentCareer');
         const footerEl = document.getElementById('footerPresidentText');
+        const boxEl = document.getElementById('greetingPresidentBox');
+        if (boxEl) {
+          boxEl.title = authed ? (isEn ? 'Click to edit President profile & photo' : '클릭하여 회장 사진·직책·성명·경력 수정') : '';
+        }
         if (frameEl) {
-          frameEl.innerHTML = `${president.photo ? `<img src="${escapeHtml(resolveMediaUrl(president.photo))}" alt="GDRF President ${escapeHtml(presName)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
-            <div class="president-photo-fallback" style="display:${president.photo ? 'none' : 'flex'};">
+          frameEl.innerHTML = `${presPhotoUrl ? `<img src="${escapeHtml(presPhotoUrl)}" alt="GDRF ${escapeHtml(presRole)} ${escapeHtml(presName)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
+            <div class="president-photo-fallback" style="display:${presPhotoUrl ? 'none' : 'flex'};">
               <span style="font-size:0.65rem; letter-spacing:0.6px; opacity:0.85;">PRESIDENT</span>
-              <strong style="font-size:0.95rem; color:#FFFFFF;">${isEn ? 'President ' + escapeHtml(presName) : '회장 ' + escapeHtml(presName)}</strong>
+              <strong style="font-size:0.95rem; color:#FFFFFF;">${escapeHtml(presRole)} ${escapeHtml(presName)}</strong>
               ${authed ? `<span style="font-size:0.63rem; color:#CBD5E1;">${isEn ? 'Click to edit photo' : '클릭하여 사진 수정'}</span>` : ''}
             </div>`;
         }
-        if (nameEl) nameEl.textContent = isEn ? `President ${presName}` : `회장 ${presName}`;
-        if (footerEl) footerEl.textContent = isEn ? `President ${presName} | MOEF-Designated Public Interest Corporation` : `회장 ${presName} | 기획재정부 지정 공익법인`;
+        if (nameEl) nameEl.textContent = `${presRole} ${presName}`;
+        if (careerEl) {
+          careerEl.textContent = presCareer;
+          careerEl.style.display = presCareer ? 'block' : 'none';
+        }
+        if (footerEl) footerEl.textContent = isEn ? `${presRole} ${presName} | MOEF-Designated Public Interest Corporation` : `${presRole} ${presName} | 기획재정부 지정 공익법인`;
       }
 
       const tbody = document.getElementById('executiveTableBody');
@@ -3430,8 +3451,8 @@
         });
         if (countEl) {
           countEl.textContent = currentExecSearchKeyword
-            ? (isEn ? `Search Results: ${filtered.length} / ${allExec.length}` : `검색 결과: ${filtered.length}명 (전체 ${allExec.length}명 중)`)
-            : (isEn ? `Executives: ${allExec.length} (Top 10 visible · Scroll)` : `임원 현황: 전체 ${allExec.length}명 (상단 10명 기본 노출 · 상하 스크롤)`);
+            ? (isEn ? `Search Results: ${filtered.length} / ${allExec.length}` : `검색 결과: ${filtered.length}명 (전체 ${allExec.length}명)`)
+            : (isEn ? `Executives (${allExec.length})` : `임원 현황 (${allExec.length}명)`);
         }
         tbody.innerHTML = filtered.map(person => `
           <tr>
@@ -3439,8 +3460,9 @@
             <td><strong style="color:var(--navy-900);">${escapeHtml(getLocalizedField(person, 'name'))}</strong></td>
             <td>${escapeHtml(getLocalizedField(person, 'career'))}</td>
             <td>${escapeHtml(getLocalizedField(person, 'term') || (isEn ? '2 Years' : '2년'))}</td>
-            <td class="admin-only" style="text-align:center;">
-              <button type="button" class="btn-mini" style="padding:3px 8px; font-size:0.71rem;" onclick="openOrgEditPerson('${person.id}')">${isEn ? 'Edit' : '수정'}</button>
+            <td class="admin-only" style="text-align:center; white-space:nowrap;">
+              <button type="button" class="btn-mini" style="padding:3px 7px; font-size:0.7rem;" onclick="openOrgEditPerson('${person.id}')">${isEn ? 'Edit' : '수정'}</button>
+              <button type="button" class="btn-mini red" style="padding:3px 7px; font-size:0.7rem; margin-left:3px;" onclick="deleteOrgPersonCompletely('${person.id}')">${isEn ? 'Del' : '삭제'}</button>
             </td>
           </tr>
         `).join('');
@@ -3462,10 +3484,11 @@
           const rawRole = (person.unitRoles && person.unitRoles[unitName]) || person.role;
           const displayRole = isEn ? (person.role_en || autoTranslateKoToEn(rawRole)) : rawRole;
           const displayName = getLocalizedField(person, 'name');
+          const personPhotoUrl = resolveMediaUrl(person.photo, 'person:' + person.id);
           const otherUnits = person.units.filter(u => u !== unitName);
           return `<article class="org-person-card">
-            <div class="org-person-photo">${person.photo ? `<img src="${escapeHtml(resolveMediaUrl(person.photo))}" alt="${escapeHtml(displayName)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
-              <div class="org-person-avatar-fallback" style="display:${person.photo ? 'none' : 'flex'};"><span style="font-size:1.4rem;">👤</span><span>GDRF</span></div>
+            <div class="org-person-photo">${personPhotoUrl ? `<img src="${escapeHtml(personPhotoUrl)}" alt="${escapeHtml(displayName)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
+              <div class="org-person-avatar-fallback" style="display:${personPhotoUrl ? 'none' : 'flex'};"><span style="font-size:1.4rem;">👤</span><span>GDRF</span></div>
             </div>
             <span class="org-person-role">${escapeHtml(displayRole)}</span>
             <div class="org-person-name">${escapeHtml(displayName)}</div>
@@ -3486,7 +3509,18 @@
     function renderOrgPhotoPill() {
       document.getElementById('orgMemberPhotoPill').innerHTML = draftOrgPhotoUrl ? `<span class="uploaded-pill">🖼️ ${escapeHtml(draftOrgPhotoName || draftOrgPhotoUrl)} <button type="button" onclick="clearOrgDraftPhoto()">×</button></span>` : '';
     }
-    function handleOrgPhotoChange(e) { const f = (e.target.files || [])[0]; if (f) { draftOrgPhotoUrl = 'intro/' + f.name; draftOrgPhotoName = f.name; renderOrgPhotoPill(); } e.target.value = ''; }
+    async function handleOrgPhotoChange(e) {
+      const f = (e.target.files || [])[0];
+      if (f) {
+        const blobUrl = URL.createObjectURL(f);
+        activeSessionBlobMap['intro:' + f.name] = blobUrl;
+        draftOrgPhotoUrl = 'intro/' + f.name;
+        draftOrgPhotoName = f.name;
+        renderOrgPhotoPill();
+        await copyFileToLinkedIntroDir(f);
+      }
+      e.target.value = '';
+    }
     function clearOrgDraftPhoto() { draftOrgPhotoUrl = ''; draftOrgPhotoName = ''; renderOrgPhotoPill(); }
     function openOrgManageModal(defaultUnit) {
       if (!requireAdminPermission()) return;
@@ -3494,7 +3528,7 @@
       document.getElementById('orgMemberEditId').value = '';
       document.getElementById('orgMemberEditLang').value = 'ko';
       document.getElementById('orgManageModalTitle').innerHTML = '조직 인물 신규 등록';
-      document.getElementById('orgMemberSubmitBtn').textContent = '등록 및 전체 조직·원본파일 반영하기';
+      document.getElementById('orgMemberSubmitBtn').textContent = '등록 및 전체 조직·인사말·원본파일 반영하기';
       document.getElementById('lblOrgName').textContent = '성명';
       document.getElementById('lblOrgRole').textContent = '대표 직책 표기';
       document.getElementById('lblOrgCareer').textContent = '주요 경력';
@@ -3529,7 +3563,7 @@
         document.getElementById('orgMemberTermInput').value = person.term_en || '2 Years';
       } else {
         document.getElementById('orgManageModalTitle').innerHTML = `[${escapeHtml(person.name)}] 인물 통합 수정`;
-        document.getElementById('orgMemberSubmitBtn').textContent = '저장 (전체 창·원본파일 동시 반영)';
+        document.getElementById('orgMemberSubmitBtn').textContent = '저장 (전체 창·인사말·원본파일 동시 반영)';
         document.getElementById('lblOrgName').textContent = '성명';
         document.getElementById('lblOrgRole').textContent = '대표 직책 표기';
         document.getElementById('lblOrgCareer').textContent = '주요 경력';
@@ -3550,6 +3584,17 @@
       if (person.unitRoles) delete person.unitRoles[unitName];
       syncAllPeopleViews(); openOrgUnitModal(unitName); await autoSaveToOriginalHtml();
     }
+    async function deleteOrgPersonCompletely(personId) {
+      if (!requireAdminPermission()) return;
+      const idx = masterPeopleRegistry.findIndex(p => p.id === personId);
+      if (idx === -1) return;
+      const person = masterPeopleRegistry[idx];
+      if (!confirm(`[${person.name}] 님의 임원 및 조직 등록 정보를 완전히 삭제하시겠습니까?`)) return;
+      masterPeopleRegistry.splice(idx, 1);
+      syncAllPeopleViews();
+      if (document.getElementById('orgUnitModal').classList.contains('open')) openOrgUnitModal(currentOrgUnitName);
+      await autoSaveToOriginalHtml();
+    }
     async function submitOrgMember(e) {
       e.preventDefault(); if (!requireAdminPermission()) return;
       const mode = document.getElementById('orgMemberEditMode').value;
@@ -3561,10 +3606,26 @@
       const role = document.getElementById('orgMemberRoleInput').value.trim();
       const career = document.getElementById('orgMemberCareerInput').value.trim();
       const term = document.getElementById('orgMemberTermInput').value.trim() || (editLang === 'en' ? '2 Years' : '2년');
+
+      // '회장' 소속이 지정되면 기존 다른 인물의 '회장' 태그를 정리하여 인사말 영역이 항상 현직 회장과 1:1 연동되도록 유지
+      const syncPresidentSingleton = (targetPersonId) => {
+        if (!checkedUnits.includes('회장')) return;
+        masterPeopleRegistry.forEach(other => {
+          if (other.id !== targetPersonId && Array.isArray(other.units) && other.units.includes('회장')) {
+            other.units = other.units.filter(u => u !== '회장');
+            if (other.unitRoles) delete other.unitRoles['회장'];
+          }
+        });
+      };
+
       if (mode === 'edit' && editId) {
         const p = masterPeopleRegistry.find(x => x.id === editId);
         if (p) {
+          syncPresidentSingleton(p.id);
           p.photo = draftOrgPhotoUrl;
+          if (draftOrgPhotoName && activeSessionBlobMap['intro:' + draftOrgPhotoName]) {
+            activeSessionBlobMap['person:' + p.id] = activeSessionBlobMap['intro:' + draftOrgPhotoName];
+          }
           p.units = checkedUnits;
           if (!p.unitRoles) p.unitRoles = {};
           if (editLang === 'en') {
@@ -3576,14 +3637,20 @@
           }
         }
       } else {
+        const newId = `p-${Date.now()}`;
+        syncPresidentSingleton(newId);
+        if (draftOrgPhotoName && activeSessionBlobMap['intro:' + draftOrgPhotoName]) {
+          activeSessionBlobMap['person:' + newId] = activeSessionBlobMap['intro:' + draftOrgPhotoName];
+        }
         const unitRoles = {}; checkedUnits.forEach(u => unitRoles[u] = role);
-        const np = { id: `p-${Date.now()}`, name, role, career, term, photo: draftOrgPhotoUrl, units: checkedUnits, unitRoles, inExecutiveTable: true };
-        await syncItemTranslations(np, ['name', 'role', 'career', 'term']); masterPeopleRegistry.push(np);
+        const np = { id: newId, name, role, career, term, photo: draftOrgPhotoUrl, units: checkedUnits, unitRoles, inExecutiveTable: true };
+        await syncItemTranslations(np, ['name', 'role', 'career', 'term']);
+        masterPeopleRegistry.push(np);
       }
       syncAllPeopleViews(); closeModal('orgManageModal');
       if (document.getElementById('orgUnitModal').classList.contains('open')) openOrgUnitModal(checkedUnits.includes(currentOrgUnitName) ? currentOrgUnitName : checkedUnits[0]);
       await autoSaveToOriginalHtml();
-      alert(editLang === 'en' ? `[${name}] English profile updated.` : `[${name}] 님의 정보가 한/영 동시 반영되었습니다.`);
+      alert(editLang === 'en' ? `[${name}] English profile updated & synced.` : `[${name}] 님의 정보가 조직도·인사말·임원표에 동시 반영되었습니다.`);
     }
 
     // [2. 주요 활동사진 갤러리]
@@ -3630,6 +3697,34 @@
     "fallbackTag": "GDRF PHOTO ARCHIVE · 2026",
     "fallbackLabel": "포럼회원 워크숍 및 단결행사",
     "fallbackLabel_en": "Forum member workshops and unity events"
+  },
+  {
+    "id": "gal-1797935346924",
+    "year": "2026",
+    "date": "2026.08.24",
+    "title": "[부대위문]포럼-(주)엔이알(육군훈련소)",
+    "desc": "창문형 외기유입 환기청정기 4대, 1,000만원 상당 기부",
+    "title_en": "[Unit Consultation] Forum - NR Co., Ltd. (Army Training Center)",
+    "desc_en": "Donation of 4 window-type outdoor air purifiers worth 10 million won",
+    "imgSrc": "./files/260824.jpg",
+    "fileName": "260824.jpg",
+    "fallbackTag": "GDRF PHOTO ARCHIVE · 2026",
+    "fallbackLabel": "[부대위문]포럼-(주)엔이알(육군훈련소)",
+    "fallbackLabel_en": "[Unit Consultation] Forum - NR Co., Ltd. (Army Training Center)"
+  },
+  {
+    "id": "gal-1797935201864",
+    "year": "2026",
+    "date": "2026.08.14",
+    "title": "[부대방문]포럼-(주)승진텍라인(해군3함대사령부)",
+    "desc": "미끄럼방지 및 방초 야자매트 8,00만원 상당 기부",
+    "title_en": "[Unit Visit] Forum - Seungjin Tech Line Co., Ltd. (Navy 3rd Fleet Command)",
+    "desc_en": "Donation of anti-slip and weed-proof palm mats worth 80 million won",
+    "imgSrc": "./files/260814.jpg",
+    "fileName": "260814.jpg",
+    "fallbackTag": "GDRF PHOTO ARCHIVE · 2026",
+    "fallbackLabel": "[부대방문]포럼-(주)승진텍라인(해군3함대사령부)",
+    "fallbackLabel_en": "[Unit Visit] Forum - Seungjin Tech Line Co., Ltd. (Navy 3rd Fleet Command)"
   },
   {
     "id": "gal-1797316426284",
@@ -4169,7 +4264,7 @@
       const savedDirectly = await autoSaveToOriginalHtml();
       if (!linkedFilesDirHandle) {
         alert(savedDirectly
-          ? '활동사진이 등록되었으며 원본 index.html에 저장되었습니다.\n(중요: 업로드하신 사진 원본 파일을 PC의 files/ 폴더 안에도 넣어주셔야 새로고침 후에도 계속 노출됩니다.)'
+          ? '활동사진이 등록되었으며 원본 index.html에 저장되었습니다.\n(업로드하신 사진 원본 파일을 PC의 files/ 폴더 안에도 넣어주세요.)'
           : '활동사진이 갤러리에 등록되었습니다.\n1) 상단 [💾 최신 index.html 저장]으로 HTML을 저장하시고,\n2) 업로드한 사진 파일을 PC의 files/ 폴더에 넣어주세요.');
       }
     }
@@ -4401,7 +4496,7 @@
     "board": "magazine",
     "part": "글로벌 국방",
     "vol": "통권 제64호 · 2026.12",
-    "vol_en": "Volume No. 64 · 2026.12",
+    "vol_en": "Vol. 64 · 2026.12",
     "subject": "2026 북한군의 변화와 위협",
     "subject_en": "Changes and threats of the North Korean military in 2026",
     "date": "2026.12.01",
@@ -4424,7 +4519,7 @@
     "board": "magazine",
     "part": "글로벌 국방",
     "vol": "통권 제63호 · 2026.11",
-    "vol_en": "Volume No. 63 · 2026.11",
+    "vol_en": "Vol. 63 · 2026.11",
     "subject": "중국 초한전 고찰 / 한국 민군관계의 본질",
     "subject_en": "A review of China's limited war / The essence of Korean civil-military relations",
     "date": "2026.11.01",
@@ -4447,7 +4542,7 @@
     "board": "magazine",
     "part": "글로벌 국방",
     "vol": "통권 제62호",
-    "vol_en": "Volume No. 62",
+    "vol_en": "Vol. 62",
     "subject": "이란전쟁의 양상",
     "subject_en": "Aspects of the Iran War",
     "date": "2026.10.01",
@@ -6509,6 +6604,14 @@
     if (pv) { pv.addEventListener('mouseenter', () => { if (partnerSlideTimer) clearInterval(partnerSlideTimer); }); pv.addEventListener('mouseleave', startPartnerTimer); }
 
     // 저장 시 만료되는 previewBlobUrl 및 내부 임시 플래그를 자동으로 제거하는 정제 함수
+    function sanitizePeopleForExport(arr) {
+      return (arr || []).map(item => {
+        const copy = { ...item };
+        Object.keys(copy).forEach(key => { if (key.startsWith('_translating_')) delete copy[key]; });
+        return copy;
+      });
+    }
+
     function sanitizeGalleryForExport(arr) {
       return (arr || []).map(item => {
         const copy = { ...item };
@@ -6534,9 +6637,10 @@
       return cleaned;
     }
 
-    // [원본 index.html 실시간 자동 덮어쓰기 및 내보내기 + files 폴더 자동 복사 엔진]
+    // [원본 index.html 실시간 자동 덮어쓰기 및 내보내기 + files / intro 폴더 자동 복사 엔진]
     let linkedOriginalFileHandle = null;
     let linkedFilesDirHandle = null;
+    let linkedIntroDirHandle = null;
 
     async function connectFilesFolder() {
       if (!requireAdminPermission()) return;
@@ -6556,10 +6660,41 @@
       } catch (err) {}
     }
 
+    async function connectIntroFolder() {
+      if (!requireAdminPermission()) return;
+      if (!window.showDirectoryPicker) {
+        alert('현재 브라우저에서는 폴더 직접 연결을 지원하지 않습니다. 인물 사진은 PC의 intro/ 폴더에 직접 넣어주세요.');
+        return;
+      }
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        linkedIntroDirHandle = dirHandle;
+        const btn = document.getElementById('btnConnectIntroDir');
+        if (btn) {
+          btn.classList.add('connected');
+          btn.textContent = `✅ intro 폴더 연결됨 (${dirHandle.name})`;
+        }
+        alert(`[${dirHandle.name}] 폴더가 연결되었습니다.\n이제 회장·임원 인물 사진을 업로드하시면 해당 폴더로 원본 파일이 자동 복사 저장됩니다.`);
+      } catch (err) {}
+    }
+
     async function copyFileToLinkedFilesDir(fileObj) {
       if (!linkedFilesDirHandle || !fileObj) return false;
       try {
         const newFileHandle = await linkedFilesDirHandle.getFileHandle(fileObj.name, { create: true });
+        const writable = await newFileHandle.createWritable();
+        await writable.write(fileObj);
+        await writable.close();
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function copyFileToLinkedIntroDir(fileObj) {
+      if (!linkedIntroDirHandle || !fileObj) return false;
+      try {
+        const newFileHandle = await linkedIntroDirHandle.getFileHandle(fileObj.name, { create: true });
         const writable = await newFileHandle.createWritable();
         await writable.write(fileObj);
         await writable.close();
@@ -6577,7 +6712,7 @@
       };
       let u = rawHtmlText;
       u = replaceBlock(u, '/* === GDRF_HISTORY_DATA_START === */', '/* === GDRF_HISTORY_DATA_END === */', 'const forumHistoryStore = ' + JSON.stringify(forumHistoryStore, null, 2) + ';');
-      u = replaceBlock(u, '/* === GDRF_MASTER_PEOPLE_START === */', '/* === GDRF_MASTER_PEOPLE_END === */', 'const masterPeopleRegistry = ' + JSON.stringify(masterPeopleRegistry, null, 2) + ';');
+      u = replaceBlock(u, '/* === GDRF_MASTER_PEOPLE_START === */', '/* === GDRF_MASTER_PEOPLE_END === */', 'const masterPeopleRegistry = ' + JSON.stringify(sanitizePeopleForExport(masterPeopleRegistry), null, 2) + ';');
       u = replaceBlock(u, '/* === GDRF_GALLERY_PHOTOS_START === */', '/* === GDRF_GALLERY_PHOTOS_END === */', 'const galleryPhotosStore = ' + JSON.stringify(sanitizeGalleryForExport(galleryPhotosStore), null, 2) + ';');
       u = replaceBlock(u, '/* === GDRF_BOARD_POSTS_START === */', '/* === GDRF_BOARD_POSTS_END === */', 'const boardPostsStore = ' + JSON.stringify(sanitizePostsForExport(boardPostsStore), null, 2) + ';');
       u = replaceBlock(u, '/* === GDRF_INQUIRY_POSTS_START === */', '/* === GDRF_INQUIRY_POSTS_END === */', 'const inquiryPostsStore = ' + JSON.stringify(inquiryPostsStore, null, 2) + ';');
