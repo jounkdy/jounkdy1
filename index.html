@@ -152,7 +152,42 @@
     .lang-btn:hover { color: var(--navy-900); }
     .lang-btn.active { background: var(--navy-900); color: #FFFFFF; }
     .lang-divider { color: var(--border-mid); font-size: 0.7rem; user-select: none; }
+    .header-right-tools { display: flex; align-items: center; gap: 10px; }
     .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--navy-900); cursor: pointer; }
+
+    /* 최근 14일 이내 게시물 가시성 강조 (NEW 배지 + 은은한 골드 음영·테두리 반짝임) */
+    @keyframes gdrfNewPulse {
+      0%, 100% {
+        background-color: #FCF9F2;
+        box-shadow: inset 3px 0 0 #B08B3C, 0 0 0 rgba(176, 139, 60, 0);
+      }
+      50% {
+        background-color: #F8F0DC;
+        box-shadow: inset 3px 0 0 #876621, 0 0 8px rgba(176, 139, 60, 0.22);
+      }
+    }
+    .board-item-list li.recent-post-row,
+    .disclosure-row-item.recent-post-row,
+    .board-more-list li.recent-post-row {
+      animation: gdrfNewPulse 2.8s ease-in-out infinite;
+    }
+    .board-item-list li.recent-post-row:hover,
+    .disclosure-row-item.recent-post-row:hover,
+    .board-more-list li.recent-post-row:hover {
+      background-color: #F3E8CE;
+    }
+    .tv-card-item.recent-post-card {
+      border-color: var(--gold-500);
+      animation: gdrfNewPulse 2.8s ease-in-out infinite;
+    }
+    .new-badge-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 1px 5px; border-radius: 4px;
+      background: linear-gradient(135deg, #B08B3C 0%, #876621 100%);
+      color: #FFFFFF; font-size: 0.62rem; font-weight: 800;
+      letter-spacing: 0.04em; line-height: 1.35; flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(135, 102, 33, 0.28);
+    }
 
     /* 2. 히어로 섹션 */
     .hero {
@@ -831,6 +866,8 @@
       .hero h1 { font-size: 2.25rem; }
       .hero-switcher { border-radius: 12px; flex-wrap: wrap; }
       .mobile-toggle { display: block; }
+      .lang-switch-item { padding: 2px 5px; }
+      .lang-btn { padding: 3px 7px; font-size: 0.72rem; }
       .nav-menu {
         display: none; position: absolute; top: 66px; left: 0; width: 100%; background: var(--bg-surface);
         flex-direction: column; align-items: flex-start; padding: 14px 20px; gap: 8px;
@@ -872,8 +909,6 @@
         </div>
       </a>
 
-      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
-
       <nav>
         <ul class="nav-menu" id="navMenu">
           <li class="nav-item">
@@ -913,15 +948,17 @@
           <li class="nav-item">
             <a href="#support" class="nav-cta" data-i18n="nav_support">후원·가입 안내</a>
           </li>
-          <li class="nav-item" style="padding: 11px 0;">
-            <div class="lang-switch-item" role="group" aria-label="언어 선택 / Language Switcher">
-              <button type="button" class="lang-btn active" id="btnLangKo" onclick="setSiteLanguage('ko')">한국어</button>
-              <span class="lang-divider">/</span>
-              <button type="button" class="lang-btn" id="btnLangEn" onclick="setSiteLanguage('en')">English</button>
-            </div>
-          </li>
         </ul>
       </nav>
+
+      <div class="header-right-tools">
+        <div class="lang-switch-item" role="group" aria-label="언어 선택 / Language Switcher">
+          <button type="button" class="lang-btn active" id="btnLangKo" onclick="setSiteLanguage('ko')">한국어</button>
+          <span class="lang-divider">/</span>
+          <button type="button" class="lang-btn" id="btnLangEn" onclick="setSiteLanguage('en')">English</button>
+        </div>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
+      </div>
     </div>
   </header>
 
@@ -1441,7 +1478,7 @@
       <div class="footer-top">
         <div>
           <strong style="color: #FFFFFF; font-size: 1.08rem;" data-i18n="footer_org_name">사단법인 글로벌국방연구포럼 (GDRF)</strong>
-          <p style="margin-top: 2px; font-size: 0.78rem;" id="footerPresidentText">회장 안병석 | 기획재정부 지정 공익법인</p>
+          <p style="margin-top: 2px; font-size: 0.78rem;" id="footerPresidentText">기획재정부 지정 공익법인</p>
         </div>
         <div class="footer-links">
           <a href="#about" data-i18n="nav_about">포럼소개</a>
@@ -1717,6 +1754,9 @@
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navMenu = document.getElementById('navMenu');
     mobileMenuBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('active'));
+    });
 
     // 관리자 인증 및 권한 제어
     const GDRF_ADMIN_CONFIG = {
@@ -3546,7 +3586,7 @@
           careerEl.textContent = presCareer;
           careerEl.style.display = presCareer ? 'block' : 'none';
         }
-        if (footerEl) footerEl.textContent = isEn ? `${presRole} ${presName} | MOEF-Designated Public Interest Corporation` : `${presRole} ${presName} | 기획재정부 지정 공익법인`;
+        if (footerEl) footerEl.textContent = isEn ? 'MOEF-Designated Public Interest Corporation' : '기획재정부 지정 공익법인';
       }
 
       const tbody = document.getElementById('executiveTableBody');
@@ -4349,6 +4389,16 @@
 
     let currentActivePhotoId = null, draftGalleryPhoto = null;
     function parseDateKey(dateStr) { return Number(String(dateStr || '').replace(/[^0-9]/g, '').padEnd(8, '0')) || 0; }
+    function isRecentPost(dateStr, days = 14) {
+      const m = String(dateStr || '').trim().match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
+      if (!m) return false;
+      const postTime = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+      if (isNaN(postTime)) return false;
+      const now = new Date();
+      const todayTime = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const diffDays = (todayTime - postTime) / (1000 * 60 * 60 * 24);
+      return diffDays >= -7 && diffDays <= days;
+    }
     function sortGalleryPhotosByDate() { galleryPhotosStore.sort((a, b) => (Number(b.year) - Number(a.year)) || (parseDateKey(b.date) - parseDateKey(a.date))); }
     function syncPhotoYearOptions(pref) {
       const select = document.getElementById('photoYearFilter'); if (!select) return;
@@ -6228,7 +6278,10 @@
         .slice(0, MAIN_BOARD_LIMIT);
       el.innerHTML = items.length === 0
         ? `<li style="justify-content:center; color:var(--text-muted); font-size:0.83rem;">${currentSiteLang === 'en' ? 'No posts.' : '등록된 게시글이 없습니다.'}</li>`
-        : items.map(post => `<li data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')"><div class="item-left"><span class="part-badge ${badgeClassMap[post.part] || 'badge-notice'}">${escapeHtml(getPartLabel(post.part))}</span><span class="item-subject">${escapeHtml(getLocalizedField(post, 'subject'))}</span></div><span class="item-date">${escapeHtml(post.date)}</span></li>`).join('');
+        : items.map(post => {
+          const isNew = isRecentPost(post.date);
+          return `<li class="${isNew ? 'recent-post-row' : ''}" data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')"><div class="item-left"><span class="part-badge ${badgeClassMap[post.part] || 'badge-notice'}">${escapeHtml(getPartLabel(post.part))}</span><span class="item-subject">${escapeHtml(getLocalizedField(post, 'subject'))}</span>${isNew ? '<span class="new-badge-pill">NEW</span>' : ''}</div><span class="item-date">${escapeHtml(post.date)}</span></li>`;
+        }).join('');
     }
     function renderSeminarBoard() {
       const el = document.getElementById('seminarBoardList'), isEn = currentSiteLang === 'en';
@@ -6239,8 +6292,8 @@
       el.innerHTML = items.length === 0
         ? `<li style="justify-content:center; color:var(--text-muted); font-size:0.83rem;">${isEn ? 'No posts.' : '등록된 게시글이 없습니다.'}</li>`
         : items.map(post => {
-          const hasPdf = Boolean(post.pdf), hasPhoto = Array.isArray(post.photos) && post.photos.length > 0;
-          return `<li data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')"><div class="item-left"><span class="part-badge ${badgeClassMap[post.part] || 'badge-seminar'}">${escapeHtml(getPartLabel(post.part))}</span><span class="item-subject">${escapeHtml(getLocalizedField(post, 'subject'))}</span></div><div class="item-attach-icons">${hasPdf ? '<span class="attach-chip pdf-chip">PDF</span>' : ''}${hasPhoto ? `<span class="attach-chip img-chip">${isEn ? 'Photo' : '사진'}${post.photos.length > 1 ? ' ' + post.photos.length : ''}</span>` : ''}</div><span class="item-date">${escapeHtml(post.date)}</span></li>`;
+          const hasPdf = Boolean(post.pdf), hasPhoto = Array.isArray(post.photos) && post.photos.length > 0, isNew = isRecentPost(post.date);
+          return `<li class="${isNew ? 'recent-post-row' : ''}" data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')"><div class="item-left"><span class="part-badge ${badgeClassMap[post.part] || 'badge-seminar'}">${escapeHtml(getPartLabel(post.part))}</span><span class="item-subject">${escapeHtml(getLocalizedField(post, 'subject'))}</span>${isNew ? '<span class="new-badge-pill">NEW</span>' : ''}</div><div class="item-attach-icons">${hasPdf ? '<span class="attach-chip pdf-chip">PDF</span>' : ''}${hasPhoto ? `<span class="attach-chip img-chip">${isEn ? 'Photo' : '사진'}${post.photos.length > 1 ? ' ' + post.photos.length : ''}</span>` : ''}</div><span class="item-date">${escapeHtml(post.date)}</span></li>`;
         }).join('');
     }
 
@@ -6268,7 +6321,10 @@
       syncYoutubeChannelLinks();
       const el = document.getElementById('tvBoardList'), isEn = currentSiteLang === 'en';
       const tvPosts = Object.values(boardPostsStore).filter(p => p.board === 'tv').sort((a, b) => parseDateKey(b.date) - parseDateKey(a.date));
-      el.innerHTML = tvPosts.map(post => `<article class="tv-card-item" data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')"><button type="button" class="btn-tv-card-del admin-only" onclick="deleteTvPost('${post.id}', event)">${isEn ? 'Delete' : '삭제'}</button><div class="tv-play-thumb"><div class="tv-play-icon">▶</div><span>GDRF TV</span></div><div class="tv-card-info"><div class="tv-card-title">${escapeHtml(getLocalizedField(post, 'subject'))}</div><div class="tv-card-meta">${escapeHtml(post.date)} · ${isEn ? 'YouTube Archive' : '유튜브 영상 아카이브'}</div></div></article>`).join('');
+      el.innerHTML = tvPosts.map(post => {
+        const isNew = isRecentPost(post.date);
+        return `<article class="tv-card-item ${isNew ? 'recent-post-card' : ''}" data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')"><button type="button" class="btn-tv-card-del admin-only" onclick="deleteTvPost('${post.id}', event)">${isEn ? 'Delete' : '삭제'}</button><div class="tv-play-thumb"><div class="tv-play-icon">▶</div><span>GDRF TV</span></div><div class="tv-card-info"><div class="tv-card-title">${isNew ? '<span class="new-badge-pill" style="margin-right:4px; vertical-align:middle;">NEW</span>' : ''}${escapeHtml(getLocalizedField(post, 'subject'))}</div><div class="tv-card-meta">${escapeHtml(post.date)} · ${isEn ? 'YouTube Archive' : '유튜브 영상 아카이브'}</div></div></article>`;
+      }).join('');
     }
     function renderMagazineTrack() {
       const el = document.getElementById('magazineTrack'), isEn = currentSiteLang === 'en';
@@ -6305,8 +6361,8 @@
       el.innerHTML = items.length === 0
         ? `<li style="justify-content:center; color:var(--text-muted); font-size:0.83rem;">${isEn ? 'No posts.' : '등록된 게시글이 없습니다.'}</li>`
         : items.map(post => {
-          const hasPdf = Boolean(post.pdf), hasPhoto = Array.isArray(post.photos) && post.photos.length > 0;
-          return `<li data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')"><div class="item-left"><span class="part-badge ${badgeClassMap[post.part] || 'badge-brief'}">${escapeHtml(getPartLabel(post.part))}</span><span class="item-subject">${escapeHtml(getLocalizedField(post, 'subject'))}</span></div><div class="item-attach-icons">${hasPdf ? '<span class="attach-chip pdf-chip">PDF</span>' : ''}${hasPhoto ? `<span class="attach-chip img-chip">${isEn ? 'Photo' : '사진'}${post.photos.length > 1 ? ' ' + post.photos.length : ''}</span>` : ''}</div><span class="item-date">${escapeHtml(post.date)}</span></li>`;
+          const hasPdf = Boolean(post.pdf), hasPhoto = Array.isArray(post.photos) && post.photos.length > 0, isNew = isRecentPost(post.date);
+          return `<li class="${isNew ? 'recent-post-row' : ''}" data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')"><div class="item-left"><span class="part-badge ${badgeClassMap[post.part] || 'badge-brief'}">${escapeHtml(getPartLabel(post.part))}</span><span class="item-subject">${escapeHtml(getLocalizedField(post, 'subject'))}</span>${isNew ? '<span class="new-badge-pill">NEW</span>' : ''}</div><div class="item-attach-icons">${hasPdf ? '<span class="attach-chip pdf-chip">PDF</span>' : ''}${hasPhoto ? `<span class="attach-chip img-chip">${isEn ? 'Photo' : '사진'}${post.photos.length > 1 ? ' ' + post.photos.length : ''}</span>` : ''}</div><span class="item-date">${escapeHtml(post.date)}</span></li>`;
         }).join('');
     }
     function renderDisclosureBoards() {
@@ -6320,10 +6376,11 @@
         c.innerHTML = items.length === 0
           ? `<div style="padding:12px 0; text-align:center; color:var(--text-muted); font-size:0.82rem;">${isEn ? 'No disclosures.' : '등록된 공시자료가 없습니다.'}</div>`
           : items.map(post => {
-            const hasPdf = Boolean(post.pdf), hasPhoto = Array.isArray(post.photos) && post.photos.length > 0;
-            return `<div class="disclosure-row-item" data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')">
+            const hasPdf = Boolean(post.pdf), hasPhoto = Array.isArray(post.photos) && post.photos.length > 0, isNew = isRecentPost(post.date);
+            return `<div class="disclosure-row-item ${isNew ? 'recent-post-row' : ''}" data-post-id="${post.id}" onclick="openPostDetailById('${post.id}')">
               <div class="disc-row-left">
                 <span class="disc-row-title">${escapeHtml(getLocalizedField(post, 'subject'))}</span>
+                ${isNew ? '<span class="new-badge-pill">NEW</span>' : ''}
               </div>
               <div class="item-attach-icons">
                 ${hasPdf ? '<span class="attach-chip pdf-chip">PDF</span>' : ''}
@@ -6392,13 +6449,15 @@
         listEl.innerHTML = slice.length === 0
           ? `<li style="justify-content:center; color:var(--text-muted);">${isEn ? 'No posts found.' : '등록된 게시글이 없습니다.'}</li>`
           : slice.map(item => {
+            const isNew = isRecentPost(item.date);
             if (activeMoreBoardKey === 'inquiry') {
               const sc = (inquiryShortLabelMap[currentSiteLang] && inquiryShortLabelMap[currentSiteLang][item.category]) || item.category;
               const cnt = Array.isArray(item.comments) ? item.comments.length : 0;
-              return `<li onclick="closeModal('boardMoreModal'); openInquiryDetail('${item.id}');">
+              return `<li class="${isNew ? 'recent-post-row' : ''}" onclick="closeModal('boardMoreModal'); openInquiryDetail('${item.id}');">
                 <div class="item-left">
                   <span class="part-badge ${inquiryBadgeMap[item.category] || 'badge-inq-etc'}">${escapeHtml(sc)}</span>
                   <span class="item-subject">${escapeHtml(getLocalizedField(item, 'subject'))}</span>
+                  ${isNew ? '<span class="new-badge-pill">NEW</span>' : ''}
                 </div>
                 <span class="comment-count-pill ${cnt > 0 ? 'has-reply' : ''}">${isEn ? `Replies ${cnt}` : `답변 ${cnt}`}</span>
                 <span class="item-date">${escapeHtml(item.date)}</span>
@@ -6406,10 +6465,11 @@
             } else {
               const hasPdf = Boolean(item.pdf), hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
               const badgeText = activeMoreBoardKey === 'magazine' ? (getLocalizedField(item, 'vol') || item.part) : getPartLabel(item.part);
-              return `<li onclick="closeModal('boardMoreModal'); openPostDetailById('${item.id}');">
+              return `<li class="${isNew ? 'recent-post-row' : ''}" onclick="closeModal('boardMoreModal'); openPostDetailById('${item.id}');">
                 <div class="item-left">
                   <span class="part-badge ${badgeClassMap[item.part] || 'badge-notice'}">${escapeHtml(badgeText)}</span>
                   <span class="item-subject">${escapeHtml(getLocalizedField(item, 'subject'))}</span>
+                  ${isNew ? '<span class="new-badge-pill">NEW</span>' : ''}
                 </div>
                 <div class="item-attach-icons">
                   ${hasPdf ? '<span class="attach-chip pdf-chip">PDF</span>' : ''}
@@ -6536,9 +6596,9 @@
       const f = inquiryPostsStore.filter(i => currentInquiryFilter === 'ALL' || i.category === currentInquiryFilter).slice(0, MAIN_BOARD_LIMIT);
       el.innerHTML = f.length === 0 ? `<li style="justify-content:center; color:var(--text-muted); font-size:0.83rem;">${isEn ? 'No posts.' : '등록된 게시글이 없습니다.'}</li>`
         : f.map(post => {
-          const cnt = Array.isArray(post.comments) ? post.comments.length : 0;
+          const cnt = Array.isArray(post.comments) ? post.comments.length : 0, isNew = isRecentPost(post.date);
           const sc = (inquiryShortLabelMap[currentSiteLang] && inquiryShortLabelMap[currentSiteLang][post.category]) || post.category;
-          return `<li data-inq-id="${post.id}" onclick="openInquiryDetail('${post.id}')"><div class="item-left"><span class="part-badge ${inquiryBadgeMap[post.category] || 'badge-inq-etc'}">${escapeHtml(sc)}</span><span class="item-subject">${escapeHtml(getLocalizedField(post, 'subject'))}</span></div><span class="comment-count-pill ${cnt > 0 ? 'has-reply' : ''}">${isEn ? `Replies ${cnt}` : (cnt > 0 ? `답변·댓글 ${cnt}` : '댓글 0')}</span><span class="inquiry-meta-sub">${escapeHtml(getLocalizedField(post, 'author').split('/')[0].trim())} · ${escapeHtml(post.date)}</span></li>`;
+          return `<li class="${isNew ? 'recent-post-row' : ''}" data-inq-id="${post.id}" onclick="openInquiryDetail('${post.id}')"><div class="item-left"><span class="part-badge ${inquiryBadgeMap[post.category] || 'badge-inq-etc'}">${escapeHtml(sc)}</span><span class="item-subject">${escapeHtml(getLocalizedField(post, 'subject'))}</span>${isNew ? '<span class="new-badge-pill">NEW</span>' : ''}</div><span class="comment-count-pill ${cnt > 0 ? 'has-reply' : ''}">${isEn ? `Replies ${cnt}` : (cnt > 0 ? `답변·댓글 ${cnt}` : '댓글 0')}</span><span class="inquiry-meta-sub">${escapeHtml(getLocalizedField(post, 'author').split('/')[0].trim())} · ${escapeHtml(post.date)}</span></li>`;
         }).join('');
     }
     function renderDetailComments(post) {
