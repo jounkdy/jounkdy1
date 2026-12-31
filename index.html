@@ -564,6 +564,66 @@
     }
     .photo-fallback-box .fb-tag { font-size: 0.64rem; color: #F2DFB3; font-weight: 700; margin-bottom: 2px; }
     .photo-fallback-box .fb-label { font-size: 0.76rem; color: #F8FAFC; font-weight: 500; }
+
+    .photo-count-badge {
+      position: absolute; top: 6px; right: 6px; z-index: 2;
+      background: rgba(176, 139, 60, 0.94); color: #FFFFFF;
+      font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    .draft-multi-preview-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
+    }
+    .draft-multi-thumb {
+      position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--border-mid); background: var(--navy-900);
+    }
+    .draft-multi-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .draft-multi-thumb .draft-order-tag {
+      position: absolute; top: 4px; left: 4px; background: rgba(4, 11, 22, 0.85);
+      color: #F2DFB3; font-size: 0.62rem; font-weight: 800; padding: 1px 5px; border-radius: 3px;
+    }
+    .draft-multi-thumb .draft-remove-btn {
+      position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(220, 38, 38, 0.92); color: #FFFFFF; border: none; font-size: 0.72rem;
+      font-weight: 800; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    @keyframes slideFromRightToLeft {
+      from { opacity: 0.25; transform: translateX(36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideFromLeftToRight {
+      from { opacity: 0.25; transform: translateX(-36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .gallery-slide-rtl { animation: slideFromRightToLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .gallery-slide-ltr { animation: slideFromLeftToRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .gallery-detail-nav-bar {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px; pointer-events: none; z-index: 4;
+    }
+    .gallery-detail-arrow {
+      pointer-events: auto; width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(4, 11, 22, 0.72); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.92rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: var(--ease);
+    }
+    .gallery-detail-arrow:hover { background: var(--gold-600); border-color: #F2DFB3; transform: scale(1.06); }
+    .gallery-detail-counter {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 4;
+      background: rgba(4, 11, 22, 0.82); color: #F2DFB3; font-size: 0.72rem; font-weight: 800;
+      padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(242, 223, 179, 0.35);
+    }
+    .gallery-thumb-strip {
+      display: flex; gap: 8px; margin-top: 8px; justify-content: center;
+    }
+    .gallery-strip-item {
+      width: 82px; height: 50px; border-radius: 5px; overflow: hidden; cursor: pointer;
+      border: 2px solid transparent; opacity: 0.62; transition: var(--ease); background: var(--navy-900);
+    }
+    .gallery-strip-item.active { border-color: var(--gold-500); opacity: 1; transform: translateY(-1px); }
+    .gallery-strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .photo-year-badge { position: absolute; top: 6px; left: 6px; z-index: 2; background: rgba(4, 11, 22, 0.86); color: #F2DFB3; font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
     .photo-zoom-hint { position: absolute; right: 6px; bottom: 6px; z-index: 2; background: rgba(4, 11, 22, 0.84); color: #FFFFFF; font-size: 0.64rem; padding: 2px 7px; border-radius: 4px; opacity: 0; transition: opacity 0.2s ease; }
     .photo-card:hover .photo-zoom-hint { opacity: 1; }
@@ -1686,14 +1746,14 @@
         <div class="form-group"><label for="photoDateInput">행사일자</label><input type="date" id="photoDateInput" required></div>
         <div class="form-group"><label id="lblPhotoTitle" for="photoTitleInput">활동사진 제목</label><input type="text" id="photoTitleInput" placeholder="예: 2026년 후반기 국방정책 세미나" required></div>
         <div class="form-group">
-          <label for="photoFileInput">활동사진 업로드 (JPG, PNG, WEBP · ./files/ 자동 매핑)</label>
+          <label for="photoFileInput">활동사진 업로드 (최대 3장 · JPG, PNG, WEBP · ./files/ 자동 매핑)</label>
           <div class="upload-dropzone">
-            <input type="file" id="photoFileInput" accept="image/*" onchange="handleGalleryPhotoFileChange(event)">
+            <input type="file" id="photoFileInput" accept="image/*" multiple onchange="handleGalleryPhotoFileChange(event)">
             <div class="upload-file-list" id="photoDraftFilePill"></div>
-            <div class="photo-preview-box" id="photoDraftPreviewBox"><img id="photoDraftPreviewImg" src="" alt="활동사진 미리보기"></div>
+            <div class="draft-multi-preview-grid" id="photoDraftMultiGrid" style="display:none;"></div>
             <div class="path-hint-note">
-              * 선택한 이미지는 <strong>./files/파일명</strong> 경로로 자동 연결됩니다.<br>
-              * 상단 <strong>[📁 files 폴더 연결]</strong>을 1회 지정해 두시면 PC의 <code>files</code> 폴더에도 원본 사진이 자동 복사됩니다.
+              * 1개 행사당 <strong>최대 3장</strong>까지 선택·추가 업로드할 수 있으며, 첫 번째 사진이 대표 썸네일로 표시됩니다.<br>
+              * 선택한 이미지는 <strong>./files/파일명</strong> 경로로 자동 연결되며, 상단 <strong>[📁 files 폴더 연결]</strong> 지정 시 PC의 <code>files</code> 폴더에도 자동 복사됩니다.
             </div>
           </div>
         </div>
@@ -4491,14 +4551,40 @@
       return p.split('/').map((seg, idx) => (idx === 0 && (seg === '.' || seg === '..')) ? seg : encodeURIComponent(seg)).join('/');
     }
 
-    function getGalleryDisplayUrl(photo) {
-      if (!photo) return '';
-      if (photo.id && activeSessionBlobMap[photo.id]) return activeSessionBlobMap[photo.id];
-      if (photo.fileName && activeSessionBlobMap['file:' + photo.fileName]) return activeSessionBlobMap['file:' + photo.fileName];
-      return resolveMediaUrl(photo.imgSrc);
+    function getGalleryPhotoItems(photo) {
+      if (!photo) return [];
+      if (Array.isArray(photo.photos) && photo.photos.length > 0) {
+        return photo.photos.map(item => ({
+          name: item.name || (item.url ? item.url.split('/').pop() : ''),
+          url: item.url || ''
+        }));
+      }
+      if (photo.imgSrc) {
+        return [{
+          name: photo.fileName || photo.imgSrc.split('/').pop(),
+          url: photo.imgSrc
+        }];
+      }
+      return [];
     }
 
-    let currentActivePhotoId = null, draftGalleryPhoto = null;
+    function resolveGalleryItemUrl(photo, item, idx = 0) {
+      if (!item) return '';
+      if (item.previewBlobUrl && item.previewBlobUrl.startsWith('blob:')) return item.previewBlobUrl;
+      if (item.name && activeSessionBlobMap['file:' + item.name]) return activeSessionBlobMap['file:' + item.name];
+      if (idx === 0 && photo && photo.id && activeSessionBlobMap[photo.id]) return activeSessionBlobMap[photo.id];
+      return resolveMediaUrl(item.url || '');
+    }
+
+    function getGalleryDisplayUrl(photo) {
+      const items = getGalleryPhotoItems(photo);
+      if (items.length === 0) return '';
+      return resolveGalleryItemUrl(photo, items[0], 0);
+    }
+
+    let currentActivePhotoId = null, currentGallerySlideIdx = 0, draftGalleryPhotos = [];
+    const MAX_GALLERY_PHOTOS_PER_EVENT = 3;
+
     function parseDateKey(dateStr) { return Number(String(dateStr || '').replace(/[^0-9]/g, '').padEnd(8, '0')) || 0; }
     function isRecentPost(dateStr, days = 14) {
       const m = String(dateStr || '').trim().match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
@@ -4519,9 +4605,10 @@
       select.value = (years.includes(cur) || cur === 'ALL') ? cur : 'ALL';
     }
     function buildPhotoCardHtml(photo) {
-      const isEn = currentSiteLang === 'en', imgUrl = getGalleryDisplayUrl(photo);
+      const isEn = currentSiteLang === 'en', items = getGalleryPhotoItems(photo), imgUrl = getGalleryDisplayUrl(photo);
+      const countBadge = items.length > 1 ? `<span class="photo-count-badge">📷 ${items.length}${isEn ? '' : '장'}</span>` : '';
       return `<article class="photo-card" data-photo-id="${photo.id}" onclick="openPhotoDetailById('${photo.id}')">
-        <div class="photo-thumb-box"><span class="photo-year-badge">${escapeHtml(photo.year)}</span><span class="photo-zoom-hint">${isEn ? 'Zoom' : '클릭 확대'}</span>
+        <div class="photo-thumb-box"><span class="photo-year-badge">${escapeHtml(photo.year)}</span>${countBadge}<span class="photo-zoom-hint">${isEn ? (items.length > 1 ? 'View Slides' : 'Zoom') : (items.length > 1 ? '클릭 슬라이드' : '클릭 확대')}</span>
           ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(getLocalizedField(photo, 'title'))}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
           <div class="photo-fallback-box" style="display:${imgUrl ? 'none' : 'flex'};"><span class="fb-tag">${escapeHtml(photo.fallbackTag || 'GDRF PHOTO ARCHIVE')}</span><span class="fb-label">${escapeHtml(getLocalizedField(photo, 'fallbackLabel') || getLocalizedField(photo, 'title'))}</span></div>
         </div>
@@ -4552,30 +4639,114 @@
       document.getElementById('photoModalBody').innerHTML = `<div class="modal-photo-grid" id="modalPhotoGrid">${galleryPhotosStore.map(buildPhotoCardHtml).join('')}</div>`;
       document.getElementById('photoModal').classList.add('open');
     }
-    function openPhotoDetailById(photoId) {
-      const photo = galleryPhotosStore.find(p => p.id === photoId); if (!photo) return;
-      currentActivePhotoId = photo.id;
-      const isEn = currentSiteLang === 'en', imgUrl = getGalleryDisplayUrl(photo), t = getLocalizedField(photo, 'title');
-      document.getElementById('photoModalDialog').classList.add('photo-detail-zoom');
-      document.getElementById('modalPhotoPrevBtn').style.display = 'none';
-      document.getElementById('modalPhotoNextBtn').style.display = 'none';
-      document.getElementById('photoModalTitle').textContent = isEn ? 'Activity Photo Details' : '활동사진 상세보기';
+
+    function stepGalleryDetailSlide(dir, animDir = 'rtl') {
+      const photo = galleryPhotosStore.find(p => p.id === currentActivePhotoId);
+      if (!photo) return;
+      const items = getGalleryPhotoItems(photo);
+      if (items.length <= 1) return;
+      currentGallerySlideIdx = (currentGallerySlideIdx + dir + items.length) % items.length;
+      renderPhotoDetailModalContent(photo, animDir);
+    }
+
+    function selectGalleryDetailSlide(idx) {
+      const photo = galleryPhotosStore.find(p => p.id === currentActivePhotoId);
+      if (!photo) return;
+      const items = getGalleryPhotoItems(photo);
+      if (idx < 0 || idx >= items.length || idx === currentGallerySlideIdx) return;
+      const animDir = idx > currentGallerySlideIdx ? 'rtl' : 'ltr';
+      currentGallerySlideIdx = idx;
+      renderPhotoDetailModalContent(photo, animDir);
+    }
+
+    function bindGallerySwipeGesture(frameEl) {
+      if (!frameEl) return;
+      let startX = 0;
+      frameEl.addEventListener('touchstart', e => {
+        if (e.touches && e.touches.length === 1) startX = e.touches[0].clientX;
+      }, { passive: true });
+      frameEl.addEventListener('touchend', e => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) {
+          // 우에서 좌로 드래그(dx < 0) -> 다음 사진(우에서 좌로 슬라이드), 좌에서 우로 드래그(dx > 0) -> 이전 사진
+          if (dx < 0) stepGalleryDetailSlide(1, 'rtl');
+          else stepGalleryDetailSlide(-1, 'ltr');
+        }
+      }, { passive: true });
+    }
+
+    function renderPhotoDetailModalContent(photo, animDir = 'rtl') {
+      const isEn = currentSiteLang === 'en';
+      const items = getGalleryPhotoItems(photo);
+      if (currentGallerySlideIdx >= items.length) currentGallerySlideIdx = 0;
+      const activeItem = items[currentGallerySlideIdx] || null;
+      const imgUrl = activeItem ? resolveGalleryItemUrl(photo, activeItem, currentGallerySlideIdx) : '';
+      const t = getLocalizedField(photo, 'title');
+      const hasMulti = items.length > 1;
+      const animClass = hasMulti ? (animDir === 'ltr' ? 'gallery-slide-ltr' : 'gallery-slide-rtl') : '';
+
+      document.getElementById('photoModalTitle').textContent = isEn
+        ? (hasMulti ? `Activity Photo Details (${currentGallerySlideIdx + 1} / ${items.length})` : 'Activity Photo Details')
+        : (hasMulti ? `활동사진 상세보기 (${currentGallerySlideIdx + 1} / ${items.length}장)` : '활동사진 상세보기');
+
+      const navOverlayHtml = hasMulti ? `
+        <div class="gallery-detail-nav-bar">
+          <button type="button" class="gallery-detail-arrow" onclick="event.stopPropagation(); stepGalleryDetailSlide(-1, 'ltr')" aria-label="이전 사진">◀</button>
+          <button type="button" class="gallery-detail-arrow" onclick="event.stopPropagation(); stepGalleryDetailSlide(1, 'rtl')" aria-label="다음 사진 (우→좌)">▶</button>
+        </div>
+        <span class="gallery-detail-counter">${currentGallerySlideIdx + 1} / ${items.length} ${isEn ? '· Slide Next →' : '· 우→좌 넘기기'}</span>` : '';
+
+      const thumbStripHtml = hasMulti ? `<div class="gallery-thumb-strip">` + items.map((it, idx) => {
+        const thUrl = resolveGalleryItemUrl(photo, it, idx);
+        return `<div class="gallery-strip-item ${idx === currentGallerySlideIdx ? 'active' : ''}" onclick="selectGalleryDetailSlide(${idx})" title="${escapeHtml(it.name || '')}">
+          ${thUrl ? `<img src="${escapeHtml(thUrl)}" alt="${escapeHtml(it.name || '')}" />` : ''}
+        </div>`;
+      }).join('') + `</div>` : '';
+
       document.getElementById('photoModalBody').innerHTML = `
         <div style="background:var(--bg-page); border-radius:8px; padding:15px;">
-          <div class="detail-symmetric-frame">${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(t)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
+          <div class="detail-symmetric-frame" id="galleryDetailSlideFrame" style="position:relative; ${hasMulti ? 'cursor:pointer;' : ''}" ${hasMulti ? 'onclick="stepGalleryDetailSlide(1, 'rtl')" title="클릭 또는 우→좌로 넘겨 다음 사진 보기"' : ''}>
+            ${navOverlayHtml}
+            ${imgUrl ? `<img class="${animClass}" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(t)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
             <div class="photo-fallback-box" style="display:${imgUrl ? 'none' : 'flex'};"><span class="fb-tag">GDRF PHOTO ARCHIVE · ${escapeHtml(photo.date)}</span><span class="fb-label" style="font-size:1rem;">${escapeHtml(t)}</span></div>
           </div>
-          <span style="color:var(--gold-600); font-weight:700; font-size:0.83rem;">${isEn ? 'Event Date: ' : '행사일자: '}${escapeHtml(photo.date)}</span>
-          <h3 style="color:var(--navy-900); font-size:1.15rem; margin:3px 0 8px; font-weight:800;">${escapeHtml(t)}</h3>
-          <p style="color:var(--text-sub); font-size:0.9rem; line-height:1.58;">${escapeHtml(getLocalizedField(photo, 'desc')).replace(/\n/g, '<br>')}</p>
+          ${thumbStripHtml}
+          <div style="margin-top:8px;">
+            <span style="color:var(--gold-600); font-weight:700; font-size:0.83rem;">${isEn ? 'Event Date: ' : '행사일자: '}${escapeHtml(photo.date)}</span>
+            <h3 style="color:var(--navy-900); font-size:1.15rem; margin:3px 0 8px; font-weight:800;">${escapeHtml(t)}</h3>
+            <p style="color:var(--text-sub); font-size:0.9rem; line-height:1.58;">${escapeHtml(getLocalizedField(photo, 'desc')).replace(/\n/g, '<br>')}</p>
+          </div>
         </div>
         <div class="detail-modal-actions">
           <button type="button" class="btn-delete-post admin-only" onclick="deleteCurrentGalleryPhoto()">${isEn ? 'Delete' : '삭제하기'}</button>
           <button type="button" class="btn-edit-post admin-only" onclick="editCurrentGalleryPhoto()">${isEn ? 'Edit (EN)' : '수정하기'}</button>
           <button type="button" class="btn-close-post" onclick="closeModal('photoModal')">${isEn ? 'Close' : '닫기'}</button>
         </div>`;
+      bindGallerySwipeGesture(document.getElementById('galleryDetailSlideFrame'));
+    }
+
+    function openPhotoDetailById(photoId) {
+      const photo = galleryPhotosStore.find(p => p.id === photoId); if (!photo) return;
+      currentActivePhotoId = photo.id;
+      currentGallerySlideIdx = 0;
+      const items = getGalleryPhotoItems(photo);
+      document.getElementById('photoModalDialog').classList.add('photo-detail-zoom');
+      const prevBtn = document.getElementById('modalPhotoPrevBtn');
+      const nextBtn = document.getElementById('modalPhotoNextBtn');
+      if (items.length > 1) {
+        prevBtn.style.display = 'inline-block';
+        nextBtn.style.display = 'inline-block';
+        prevBtn.onclick = () => stepGalleryDetailSlide(-1, 'ltr');
+        nextBtn.onclick = () => stepGalleryDetailSlide(1, 'rtl');
+      } else {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+      }
+      renderPhotoDetailModalContent(photo, 'rtl');
       document.getElementById('photoModal').classList.add('open');
     }
+
     async function deleteCurrentGalleryPhoto() {
       if (!requireAdminPermission() || !currentActivePhotoId) return;
       const idx = galleryPhotosStore.findIndex(p => p.id === currentActivePhotoId);
@@ -4587,37 +4758,83 @@
       renderPhotoGallery('ALL');
       await autoSaveToOriginalHtml();
     }
+
     function renderDraftGalleryPhotoPreview() {
-      const p = document.getElementById('photoDraftFilePill'), b = document.getElementById('photoDraftPreviewBox'), i = document.getElementById('photoDraftPreviewImg');
-      if (draftGalleryPhoto && draftGalleryPhoto.url) { p.innerHTML = `<span class="uploaded-pill">🖼️ ${escapeHtml(draftGalleryPhoto.name)} → ${escapeHtml(draftGalleryPhoto.mappedPath)} <button type="button" onclick="clearDraftGalleryPhoto()">×</button></span>`; i.src = draftGalleryPhoto.url; b.style.display = 'block'; }
-      else { p.innerHTML = ''; i.src = ''; b.style.display = 'none'; }
+      const pillBox = document.getElementById('photoDraftFilePill');
+      const gridBox = document.getElementById('photoDraftMultiGrid');
+      if (!pillBox || !gridBox) return;
+      if (draftGalleryPhotos.length > 0) {
+        pillBox.innerHTML = draftGalleryPhotos.map((item, idx) =>
+          `<span class="uploaded-pill">🖼️ [${idx + 1}/${MAX_GALLERY_PHOTOS_PER_EVENT}] ${escapeHtml(item.name)} <button type="button" onclick="removeDraftGalleryPhoto(${idx})">×</button></span>`
+        ).join('');
+        gridBox.style.display = 'grid';
+        gridBox.innerHTML = draftGalleryPhotos.map((item, idx) => {
+          const thumbUrl = item.url || resolveMediaUrl(item.mappedPath);
+          return `<div class="draft-multi-thumb">
+            <span class="draft-order-tag">${idx === 0 ? '대표 1' : (idx + 1) + '번'}</span>
+            <button type="button" class="draft-remove-btn" onclick="removeDraftGalleryPhoto(${idx})" title="삭제">×</button>
+            ${thumbUrl ? `<img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.name)}" />` : ''}
+          </div>`;
+        }).join('');
+      } else {
+        pillBox.innerHTML = '';
+        gridBox.style.display = 'none';
+        gridBox.innerHTML = '';
+      }
     }
+
     async function handleGalleryPhotoFileChange(e) {
-      const f = (e.target.files || [])[0];
-      if (f) {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      const remaining = MAX_GALLERY_PHOTOS_PER_EVENT - draftGalleryPhotos.length;
+      if (remaining <= 0) {
+        alert(`1개 행사당 최대 ${MAX_GALLERY_PHOTOS_PER_EVENT}장까지만 등록할 수 있습니다. 기존 사진을 삭제 후 다시 선택해 주세요.`);
+        e.target.value = '';
+        return;
+      }
+      if (files.length > remaining) {
+        alert(`최대 ${MAX_GALLERY_PHOTOS_PER_EVENT}장까지만 업로드 가능합니다. 선택한 파일 중 앞의 ${remaining}장만 추가됩니다.`);
+      }
+      const toAdd = files.slice(0, remaining);
+      for (const f of toAdd) {
         const blobUrl = URL.createObjectURL(f);
         activeSessionBlobMap['file:' + f.name] = blobUrl;
-        draftGalleryPhoto = { fileObj: f, name: f.name, mappedPath: './files/' + f.name, url: blobUrl };
-        renderDraftGalleryPhotoPreview();
+        draftGalleryPhotos.push({
+          fileObj: f,
+          name: f.name,
+          mappedPath: './files/' + f.name,
+          url: blobUrl
+        });
         await copyFileToLinkedFilesDir(f);
       }
+      renderDraftGalleryPhotoPreview();
       e.target.value = '';
     }
-    function clearDraftGalleryPhoto() { draftGalleryPhoto = null; renderDraftGalleryPhotoPreview(); }
+
+    function removeDraftGalleryPhoto(idx) {
+      draftGalleryPhotos.splice(idx, 1);
+      renderDraftGalleryPhotoPreview();
+    }
+
     function openPhotoWriteModal() {
       if (!requireAdminPermission()) return;
-      currentActivePhotoId = null; draftGalleryPhoto = null;
+      currentActivePhotoId = null;
+      draftGalleryPhotos = [];
       document.getElementById('photoWriteMode').value = 'create';
       document.getElementById('photoEditLang').value = 'ko';
-      document.getElementById('photoWriteModalTitle').innerHTML = '주요 활동사진 신규 등록 (./files/ 자동 연동)';
+      document.getElementById('photoWriteModalTitle').innerHTML = '주요 활동사진 신규 등록 (최대 3장 · ./files/ 자동 연동)';
       document.getElementById('lblPhotoTitle').textContent = '활동사진 제목';
       document.getElementById('lblPhotoDesc').textContent = '활동내용 요약설명 (한국어)';
       document.getElementById('photoEnPairGroup').style.display = 'block';
       document.getElementById('photoDateInput').valueAsDate = new Date();
-      document.getElementById('photoTitleInput').value = ''; document.getElementById('photoDescInput').value = '';
-      document.getElementById('photoTitleEnInput').value = ''; document.getElementById('photoDescEnInput').value = '';
-      renderDraftGalleryPhotoPreview(); document.getElementById('photoWriteModal').classList.add('open');
+      document.getElementById('photoTitleInput').value = '';
+      document.getElementById('photoDescInput').value = '';
+      document.getElementById('photoTitleEnInput').value = '';
+      document.getElementById('photoDescEnInput').value = '';
+      renderDraftGalleryPhotoPreview();
+      document.getElementById('photoWriteModal').classList.add('open');
     }
+
     function editCurrentGalleryPhoto() {
       if (!requireAdminPermission()) return;
       const photo = galleryPhotosStore.find(p => p.id === currentActivePhotoId); if (!photo) return;
@@ -4635,7 +4852,7 @@
         document.getElementById('photoTitleInput').value = photo.title_en || autoTranslateKoToEn(photo.title);
         document.getElementById('photoDescInput').value = photo.desc_en || autoTranslateKoToEn(photo.desc);
       } else {
-        document.getElementById('photoWriteModalTitle').innerHTML = '주요 활동사진 수정';
+        document.getElementById('photoWriteModalTitle').innerHTML = '주요 활동사진 수정 (최대 3장)';
         document.getElementById('lblPhotoTitle').textContent = '활동사진 제목';
         document.getElementById('lblPhotoDesc').textContent = '활동내용 요약설명 (한국어)';
         document.getElementById('photoWriteSubmitBtn').textContent = '활동사진 수정 및 원본 저장';
@@ -4645,15 +4862,22 @@
         document.getElementById('photoTitleEnInput').value = photo.title_en || '';
         document.getElementById('photoDescEnInput').value = photo.desc_en || '';
       }
-      const previewUrl = getGalleryDisplayUrl(photo);
-      draftGalleryPhoto = photo.imgSrc ? { name: photo.fileName || photo.imgSrc.split('/').pop(), mappedPath: photo.imgSrc, url: previewUrl } : null;
-      renderDraftGalleryPhotoPreview(); document.getElementById('photoWriteModal').classList.add('open');
+      const existingItems = getGalleryPhotoItems(photo);
+      draftGalleryPhotos = existingItems.slice(0, MAX_GALLERY_PHOTOS_PER_EVENT).map((it, idx) => ({
+        name: it.name || it.url.split('/').pop(),
+        mappedPath: it.url,
+        url: resolveGalleryItemUrl(photo, it, idx)
+      }));
+      renderDraftGalleryPhotoPreview();
+      document.getElementById('photoWriteModal').classList.add('open');
     }
+
     async function previewAutoTranslateGallery() {
       const kt = document.getElementById('photoTitleInput').value.trim(), kd = document.getElementById('photoDescInput').value.trim();
       if (kt) document.getElementById('photoTitleEnInput').value = await translateKoreanTextAsync(kt);
       if (kd) document.getElementById('photoDescEnInput').value = await translateKoreanTextAsync(kd);
     }
+
     async function submitPhotoPost(e) {
       e.preventDefault(); if (!requireAdminPermission()) return;
       const mode = document.getElementById('photoWriteMode').value;
@@ -4662,14 +4886,28 @@
       const dateDot = rawDate.replace(/-/g, '.'), year = rawDate.split('-')[0] || '2026';
       const title = document.getElementById('photoTitleInput').value.trim(), desc = document.getElementById('photoDescInput').value.trim();
       const te = document.getElementById('photoTitleEnInput').value.trim(), de = document.getElementById('photoDescEnInput').value.trim();
+
+      if (draftGalleryPhotos.length === 0) {
+        alert('최소 1장 이상의 활동사진 파일을 선택해 주세요. (최대 3장)');
+        return;
+      }
+
+      const normalizedPhotos = draftGalleryPhotos.slice(0, MAX_GALLERY_PHOTOS_PER_EVENT).map(item => ({
+        name: item.name,
+        url: item.mappedPath
+      }));
+      const primaryItem = draftGalleryPhotos[0];
+
       if (mode === 'edit' && currentActivePhotoId) {
         const p = galleryPhotosStore.find(x => x.id === currentActivePhotoId);
         if (p) {
-          p.year = year; p.date = dateDot;
-          p.imgSrc = draftGalleryPhoto ? draftGalleryPhoto.mappedPath : '';
-          p.fileName = draftGalleryPhoto ? draftGalleryPhoto.name : '';
-          if (draftGalleryPhoto && draftGalleryPhoto.url && draftGalleryPhoto.url.startsWith('blob:')) {
-            activeSessionBlobMap[p.id] = draftGalleryPhoto.url;
+          p.year = year;
+          p.date = dateDot;
+          p.imgSrc = primaryItem.mappedPath;
+          p.fileName = primaryItem.name;
+          p.photos = normalizedPhotos;
+          if (primaryItem.url && primaryItem.url.startsWith('blob:')) {
+            activeSessionBlobMap[p.id] = primaryItem.url;
           }
           if (editLang === 'en') {
             p.title_en = title; p.desc_en = desc; p.fallbackLabel_en = title;
@@ -4682,16 +4920,17 @@
           }
         }
       } else {
-        if (!draftGalleryPhoto) { alert('업로드할 활동사진 파일을 선택해 주세요.'); return; }
         const newId = `gal-${Date.now()}`;
-        if (draftGalleryPhoto.url && draftGalleryPhoto.url.startsWith('blob:')) {
-          activeSessionBlobMap[newId] = draftGalleryPhoto.url;
+        if (primaryItem.url && primaryItem.url.startsWith('blob:')) {
+          activeSessionBlobMap[newId] = primaryItem.url;
         }
         const np = {
           id: newId, year, date: dateDot, title, desc,
           title_en: te || autoTranslateKoToEn(title), desc_en: de || autoTranslateKoToEn(desc),
-          imgSrc: draftGalleryPhoto.mappedPath,
-          fileName: draftGalleryPhoto.name, fallbackTag: `GDRF PHOTO ARCHIVE · ${year}`,
+          imgSrc: primaryItem.mappedPath,
+          fileName: primaryItem.name,
+          photos: normalizedPhotos,
+          fallbackTag: `GDRF PHOTO ARCHIVE · ${year}`,
           fallbackLabel: title, fallbackLabel_en: te || autoTranslateKoToEn(title)
         };
         if (!te || !de) await syncItemTranslations(np, ['title', 'desc', 'fallbackLabel']);
@@ -4701,13 +4940,16 @@
       if (filterEl) filterEl.value = 'ALL';
       renderPhotoGallery('ALL');
       e.target.reset();
-      draftGalleryPhoto = null;
+      draftGalleryPhotos = [];
       closeModal('photoWriteModal');
       const savedDirectly = await autoSaveToOriginalHtml();
       if (!linkedFilesDirHandle) {
         alert(savedDirectly
-          ? '활동사진이 등록되었으며 원본 index.html에 저장되었습니다.\n(업로드하신 사진 원본 파일을 PC의 files/ 폴더 안에도 넣어주세요.)'
-          : '활동사진이 갤러리에 등록되었습니다.\n1) 상단 [💾 최신 index.html 저장]으로 HTML을 저장하시고,\n2) 업로드한 사진 파일을 PC의 files/ 폴더에 넣어주세요.');
+          ? `활동사진(${normalizedPhotos.length}장)이 등록되었으며 원본 index.html에 저장되었습니다.
+(업로드하신 사진 원본 파일들을 PC의 files/ 폴더 안에도 넣어주세요.)`
+          : `활동사진(${normalizedPhotos.length}장)이 갤러리에 등록되었습니다.
+1) 상단 [💾 최신 index.html 저장]으로 HTML을 저장하시고,
+2) 업로드한 사진 파일들을 PC의 files/ 폴더에 넣어주세요.`);
       }
     }
 
@@ -4801,14 +5043,13 @@
     "body": "국방부장관 허가증",
     "photos": [
       {
-        "name": "210321d.jpg",
-        "url": "./files/210321d.jpg"
+        "name": "1.법인설립허가증.jpg",
+        "url": "./files/1.법인설립허가증.jpg"
       }
     ],
     "pdf": null,
     "subject_en": "Corporation establishment permit",
-    "body_en": "Minister of National Defense Permit",
-    "linkUrl": ""
+    "body_en": "Minister of National Defense Permit"
   },
   "news-1": {
     "id": "news-1",
@@ -4906,18 +5147,22 @@
     "board": "magazine",
     "part": "글로벌 국방",
     "vol": "통권 제61호 · 2026.09",
-    "vol_en": "통권 제61호 · 2026.09",
+    "vol_en": "Vol. 61 · 2026.09",
     "subject": "동맹외교의 유연성 고찰",
-    "subject_en": "동맹외교의 유연성 고찰",
+    "subject_en": "Flexibility of Alliance Diplomacy",
     "date": "2026.09.01",
     "body": "월간 『글로벌 국방』 2026년 9월호(통권 제61호)",
-    "body_en": "월간 『글로벌 국방』 2026년 9월호(통권 제61호)",
-    "photos": [],
+    "body_en": "Monthly Global Defense Sep 2026",
+    "photos": [
+      {
+        "name": "gdrf26-9.jpg",
+        "url": "./files/gdrf26-9.jpg"
+      }
+    ],
     "pdf": {
-      "name": "g2609.pdf",
-      "url": "./files/g2609.pdf"
-    },
-    "linkUrl": ""
+      "name": "월간_글로벌국방_2026년09월호_통권61호.pdf",
+      "url": "./files/월간_글로벌국방_2026년09월호_통권61호.pdf"
+    }
   },
   "brf-2": {
     "id": "brf-2",
@@ -4960,12 +5205,14 @@
     "body_en": "Certificate of all court registration details",
     "photos": [
       {
-        "name": "210401deunggi.jpg",
-        "url": "./files/210401deunggi.jpg"
+        "name": "3.2.법인등기사항전부증명서2.jpg",
+        "url": "./files/3.2.법인등기사항전부증명서2.jpg"
       }
     ],
-    "pdf": null,
-    "linkUrl": ""
+    "pdf": {
+      "name": "사단법인_글로벌국방연구포럼_정관전문.pdf",
+      "url": "./files/사단법인_글로벌국방연구포럼_정관전문.pdf"
+    }
   },
   "disc-c2": {
     "id": "disc-c2",
@@ -4973,15 +5220,51 @@
     "part": "공익법인 지정·정관",
     "subject": "사단법인 글로벌국방연구포럼 정관",
     "subject_en": "Global Defense Research Forum (GDRF) Articles of Incorporation",
-    "date": "2021.04.01",
+    "date": "2021.03.22",
     "body": "사단법인 글로벌국방연구포럼 정관입니다.",
     "body_en": "These are the bylaws of the Global Defense Research Forum (GDRF).",
-    "photos": [],
+    "photos": [
+      {
+        "name": "정관1.jpg",
+        "url": "./files/정관1.jpg"
+      },
+      {
+        "name": "정관2.jpg",
+        "url": "./files/정관2.jpg"
+      },
+      {
+        "name": "정관4.jpg",
+        "url": "./files/정관4.jpg"
+      },
+      {
+        "name": "정관5.jpg",
+        "url": "./files/정관5.jpg"
+      },
+      {
+        "name": "정관6.jpg",
+        "url": "./files/정관6.jpg"
+      },
+      {
+        "name": "정관7.jpg",
+        "url": "./files/정관7.jpg"
+      },
+      {
+        "name": "정관8.jpg",
+        "url": "./files/정관8.jpg"
+      },
+      {
+        "name": "정관9.jpg",
+        "url": "./files/정관9.jpg"
+      },
+      {
+        "name": "정관표지.jpg",
+        "url": "./files/정관표지.jpg"
+      }
+    ],
     "pdf": {
-      "name": "b210401rule-in.pdf",
-      "url": "./files/b210401rule-in.pdf"
-    },
-    "linkUrl": ""
+      "name": "0.2.1GDR Forum_정관_최종9쪽짜리0312.pdf",
+      "url": "./files/0.2.1GDR Forum_정관_최종9쪽짜리0312.pdf"
+    }
   },
   "disc-p1": {
     "id": "disc-p1",
@@ -5008,42 +5291,35 @@
     "board": "disc_donation",
     "part": "기부금 모금액·사용실적 공시",
     "subject": "2025사업연도 연간 기부금 모금액 및 활용실적 명세서",
-    "subject_en": "Statement of annual donation amount and utilization performance for the 2025 fiscal year",
-    "date": "2025.11.28",
+    "subject_en": "FY2025 Donation Statement",
+    "date": "2026.04.28",
     "body": "2025사업연도 기부금 모금액 수입 내역과 공익 목적사업 지출 명세서입니다.",
-    "body_en": "This is a statement of income from donations raised and expenditures for public interest projects for the 2025 fiscal year.",
-    "photos": [
-      {
-        "name": "250605_donat.jpg",
-        "url": "./files/250605_donat.jpg"
-      }
-    ],
+    "body_en": "FY2025 donation disclosure.",
+    "photos": [],
     "pdf": {
       "name": "2025년_기부금_모금액_및_활용실적_명세서.pdf",
       "url": "./files/2025년_기부금_모금액_및_활용실적_명세서.pdf"
-    },
-    "linkUrl": ""
+    }
   },
   "disc-d2": {
     "id": "disc-d2",
     "board": "disc_donation",
     "part": "기부금 모금액·사용실적 공시",
     "subject": "2026년 상·하반기 후원회 기부금 전달 및 공익사업 집행 현황",
-    "subject_en": "2026년 상·하반기 후원회 기부금 전달 및 공익사업 집행 현황",
+    "subject_en": "FY2026 Patronage Execution Status",
     "date": "2026.11.30",
     "body": "후원금 접수 현황과 공익사업 집행 내역 공시입니다.",
-    "body_en": "후원금 접수 현황과 공익사업 집행 내역 공시입니다.",
+    "body_en": "Patronage contributions disclosure.",
     "photos": [
       {
-        "name": "260604.jpg",
-        "url": "./files/260604.jpg"
+        "name": "2026_후원회원의날_기부금전달식.jpg",
+        "url": "./files/photo-2023-02.jpg"
       }
     ],
     "pdf": {
       "name": "2026년_후원금_접수_및_집행현황.pdf",
       "url": "./files/2026년_후원금_접수_및_집행현황.pdf"
-    },
-    "linkUrl": ""
+    }
   },
   "news-1797498328904": {
     "id": "news-1797498328904",
@@ -5530,14 +5806,43 @@
     "subject": "창립총회 회의록",
     "date": "2021.02.16",
     "body": "창립총회 안건 결의와 관련한 내용임.",
-    "photos": [],
-    "pdf": {
-      "name": "b210216chong.pdf",
-      "url": "./files/b210216chong.pdf"
-    },
+    "photos": [
+      {
+        "name": "#1.1.jpg",
+        "url": "./files/#1.1.jpg"
+      },
+      {
+        "name": "#1.2.jpg",
+        "url": "./files/#1.2.jpg"
+      },
+      {
+        "name": "#1.3.jpg",
+        "url": "./files/#1.3.jpg"
+      },
+      {
+        "name": "#1.4.jpg",
+        "url": "./files/#1.4.jpg"
+      },
+      {
+        "name": "#1.5.jpg",
+        "url": "./files/#1.5.jpg"
+      },
+      {
+        "name": "#1.6.jpg",
+        "url": "./files/#1.6.jpg"
+      },
+      {
+        "name": "#1.7.jpg",
+        "url": "./files/#1.7.jpg"
+      },
+      {
+        "name": "#1.8.jpg",
+        "url": "./files/#1.8.jpg"
+      }
+    ],
+    "pdf": null,
     "subject_en": "Minutes of the founding general meeting",
-    "body_en": "This is related to the agenda resolution of the inaugural general meeting.",
-    "linkUrl": ""
+    "body_en": "This is related to the agenda resolution of the inaugural general meeting."
   },
   "disc_plan-1797596909509": {
     "id": "disc_plan-1797596909509",
@@ -5546,14 +5851,39 @@
     "subject": "2021년 사업계획서",
     "date": "2021.02.16",
     "body": "창립총회에서 보고된 원년도 사업계획서임.",
-    "photos": [],
-    "pdf": {
-      "name": "b210216project.pdf",
-      "url": "./files/b210216project.pdf"
-    },
+    "photos": [
+      {
+        "name": "#4.1.jpg",
+        "url": "./files/#4.1.jpg"
+      },
+      {
+        "name": "#4.2.jpg",
+        "url": "./files/#4.2.jpg"
+      },
+      {
+        "name": "#4.3.jpg",
+        "url": "./files/#4.3.jpg"
+      },
+      {
+        "name": "#4.4.jpg",
+        "url": "./files/#4.4.jpg"
+      },
+      {
+        "name": "#4.5.jpg",
+        "url": "./files/#4.5.jpg"
+      },
+      {
+        "name": "#4.6.jpg",
+        "url": "./files/#4.6.jpg"
+      },
+      {
+        "name": "#4.7.jpg",
+        "url": "./files/#4.7.jpg"
+      }
+    ],
+    "pdf": null,
     "subject_en": "2021 Business Plan",
-    "body_en": "This is the first year's business plan reported at the inaugural general meeting.",
-    "linkUrl": ""
+    "body_en": "This is the first year's business plan reported at the inaugural general meeting."
   },
   "magazine-1797661444048": {
     "id": "magazine-1797661444048",
@@ -7190,6 +7520,9 @@
         const copy = { ...item };
         delete copy.previewBlobUrl;
         Object.keys(copy).forEach(key => { if (key.startsWith('_translating_')) delete copy[key]; });
+        if (Array.isArray(copy.photos)) {
+          copy.photos = copy.photos.map(ph => ({ name: ph.name, url: ph.url }));
+        }
         return copy;
       });
     }
@@ -7335,6 +7668,12 @@
     renderAllDynamicViews();
     startPartnerTimer();
     document.addEventListener('keydown', (e) => {
+      const photoModalEl = document.getElementById('photoModal');
+      const photoDialogEl = document.getElementById('photoModalDialog');
+      if (photoModalEl && photoModalEl.classList.contains('open') && photoDialogEl && photoDialogEl.classList.contains('photo-detail-zoom')) {
+        if (e.key === 'ArrowRight') { stepGalleryDetailSlide(1, 'rtl'); return; }
+        if (e.key === 'ArrowLeft') { stepGalleryDetailSlide(-1, 'ltr'); return; }
+      }
       if (e.key === 'Escape') {
         const assetModal = document.getElementById('assetPreviewModal');
         if (assetModal && assetModal.classList.contains('open')) {
