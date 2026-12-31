@@ -7,21 +7,6 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <!-- PDF 1페이지(표지) 자동 추출 및 실시간 렌더링용 PDF.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- 첨부 사진 · PDF 최상위 미리보기 모달 (모든 상세창보다 앞에 표시) -->
-  <div class="history-modal-overlay" id="assetPreviewModal" onclick="if(event.target === this) closeAssetPreviewModal()">
-    <div class="history-modal photo-detail-zoom" style="max-width: 920px;">
-      <div class="modal-top">
-        <h4 id="assetPreviewModalTitle">첨부파일 미리보기</h4>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" class="icon-btn" id="assetPreviewPrevBtn" onclick="stepAttachmentPhotoPreview(-1)" aria-label="이전 파일" style="display: none;">◀</button>
-          <button type="button" class="icon-btn" id="assetPreviewNextBtn" onclick="stepAttachmentPhotoPreview(1)" aria-label="다음 파일" style="display: none;">▶</button>
-          <button type="button" class="modal-close" onclick="closeAssetPreviewModal()" aria-label="닫기">✕</button>
-        </div>
-      </div>
-      <div id="assetPreviewModalBody"></div>
-    </div>
-  </div>
-
   <script>
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -1859,6 +1844,21 @@
         <div class="form-group" style="margin-bottom: 12px;"><label id="lblInqBody" for="inqMessageInput">내용</label><textarea id="inqMessageInput" rows="4" required></textarea></div>
         <button type="submit" id="inquirySubmitBtn" class="btn-submit">게시판에 등록하기</button>
       </form>
+    </div>
+  </div>
+
+  <!-- 첨부 사진 · PDF 최상위 미리보기 모달 (모든 상세창보다 앞에 표시) -->
+  <div class="history-modal-overlay" id="assetPreviewModal" onclick="if(event.target === this) closeAssetPreviewModal()">
+    <div class="history-modal photo-detail-zoom" style="max-width: 920px;">
+      <div class="modal-top">
+        <h4 id="assetPreviewModalTitle">첨부파일 미리보기</h4>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="icon-btn" id="assetPreviewPrevBtn" onclick="stepAttachmentPhotoPreview(-1)" aria-label="이전 파일" style="display: none;">◀</button>
+          <button type="button" class="icon-btn" id="assetPreviewNextBtn" onclick="stepAttachmentPhotoPreview(1)" aria-label="다음 파일" style="display: none;">▶</button>
+          <button type="button" class="modal-close" onclick="closeAssetPreviewModal()" aria-label="닫기">✕</button>
+        </div>
+      </div>
+      <div id="assetPreviewModalBody"></div>
     </div>
   </div>
 
@@ -4706,7 +4706,7 @@
 
       document.getElementById('photoModalBody').innerHTML = `
         <div style="background:var(--bg-page); border-radius:8px; padding:15px;">
-          <div class="detail-symmetric-frame" id="galleryDetailSlideFrame" style="position:relative; ${hasMulti ? 'cursor:pointer;' : ''}" ${hasMulti ? 'onclick="stepGalleryDetailSlide(1, 'rtl')" title="클릭 또는 우→좌로 넘겨 다음 사진 보기"' : ''}>
+          <div class="detail-symmetric-frame" id="galleryDetailSlideFrame" style="position:relative; ${hasMulti ? 'cursor:pointer;' : ''}" ${hasMulti ? 'onclick="stepGalleryDetailSlide(1, \'rtl\')" title="클릭 또는 우→좌로 넘겨 다음 사진 보기"' : ''}>
             ${navOverlayHtml}
             ${imgUrl ? `<img class="${animClass}" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(t)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
             <div class="photo-fallback-box" style="display:${imgUrl ? 'none' : 'flex'};"><span class="fb-tag">GDRF PHOTO ARCHIVE · ${escapeHtml(photo.date)}</span><span class="fb-label" style="font-size:1rem;">${escapeHtml(t)}</span></div>
